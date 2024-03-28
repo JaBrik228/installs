@@ -1,0 +1,28 @@
+@import '../../sass.config/vars.scss';
+
+.header{
+    &__menu{
+        display: flex;
+        flex-direction: column;
+        row-gap: 35px;
+        padding: 45px 0;
+    }
+
+    &__top{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    &__account-info{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: 48px;
+    }
+    .logo{
+        transition: all .3s ease;
+        &:hover{
+            transform: translateY(-6px);
+        }
+    }
+}

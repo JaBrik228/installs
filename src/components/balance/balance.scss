@@ -1,0 +1,10 @@
+@import '../../sass.config/vars.scss';
+
+.balance {
+    display: flex;
+    column-gap: 16px;
+    padding: 10px 30px;
+    background: $btn;
+    color: $gold;
+    border-radius: 25px;
+}
