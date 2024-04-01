@@ -1,12 +1,26 @@
 import "./mainButton.scss";
 
-const MainButton = ({ isSelected, className, children }) => {
+const MainButton = ({ 
+    isSelected, 
+    className, 
+    children, 
+    type, 
+    style, 
+    disabled,
+    isLink, 
+    onClick, 
+    href 
+}) => {
+    const classNames = `btn ${isSelected ? "btn-selected" : null} ${className}`;
+
+    const Component = isLink ? 'a' : 'button';
+
     return (
-        <button
-            className={`btn ${isSelected ? "btn-selected" : null} ${className}`}
+        <Component type={type} onClick={onClick} style={style} href={isLink ? href : null}
+            className={classNames}
         >
             {children}
-        </button>
+        </Component>
     );
 };
 

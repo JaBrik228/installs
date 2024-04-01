@@ -1,7 +1,7 @@
 import "./notificationsButton.scss";
 import { ReactComponent as NotificationsIcon } from "../../../resources/icons/notifications.svg";
 
-const isNotificationsActive = true;
+const isNotificationsActive = false;
 
 const NotificationsButton = () => {
     return (

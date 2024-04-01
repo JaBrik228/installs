@@ -5,6 +5,10 @@
     column-gap: 16px;
     padding: 10px 30px;
     background: $btn;
+    align-items: center;
     color: $gold;
     border-radius: 25px;
+    &-dark {
+        background-color: $item;
+    }
 }

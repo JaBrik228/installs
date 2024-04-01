@@ -4,17 +4,17 @@ import MenuButton from "../buttons/menuButton/MenuButton";
 import leftMenuList from "./leftMenuList";
 
 const LeftMenu = () => {
-    const leftMenuItems = leftMenuList.map(({ title, icon, href }) => {
+    const leftMenuItems = leftMenuList.map(({ title, icon, href }, i) => {
         return (
-            <MenuButton href={href}>
+            <MenuButton key={i} href={href}>
                 {icon} {title}
             </MenuButton>
         );
     });
 
     return (
-        <div class="main__aside">
-            <div class="main__aside-block">{leftMenuItems}</div>
+        <div className="main__aside">
+            <div className="main__aside-block">{leftMenuItems}</div>
         </div>
     );
 };

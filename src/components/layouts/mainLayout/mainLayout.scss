@@ -1,4 +1,4 @@
-@import '../../../sass.config/vars.scss';
+// @import '../../../sass.config/vars.scss';
 
 .main{
     padding: 0 0 70px 0;
@@ -7,142 +7,11 @@
         justify-content: space-between;
         column-gap: 30px;
     }
-
-
-    // БОКОВОЕ МЕНБ
-    
-
-    // Грид контейнер "плашек"
     &__content{
         display: grid;
         grid-template: repeat(7, 1fr) / repeat(3, 1fr);
         gap: 25px;
-        // Инфо-плашки, верхние(3 шт.)
-        // .main__nav-item{
-        //     position: relative;
-        //     grid-column: span 1;
-        //     grid-row: span 1;
-        //     display: flex;
-        //     flex-direction: column;
-        //     justify-content: space-between;
-        //     align-items: stretch;
-        //     padding: 27px 37px;
-        //     overflow: hidden;
-        //     background: $gold;
-        //     border-radius: 25px;
-        //     h6{
-        //         position: relative;
-        //         z-index: 2;
-        //         font-size: 20px;
-        //         font-weight: 800;
-        //         color: #070709;
-        //     }
-        //     .main__nav-item-btns{
-        //         position: relative;
-        //         z-index: 2;
-        //         display: flex;
-        //         gap: 8px;
-        //         margin-left: auto;
-        //         .main__item-btn-first{
-        //             color: $gold;
-        //         }
-        //         .main__item-btn-second{
-        //             background: $gold;
-        //             color: $btn;
-        //         }
-        //     }
-        //     @media(max-width: 1340px){
-        //         .main__nav-item-btns{
-        //             flex-direction: column;
-        //         }
-        //     }
-        //     img{
-        //         position: absolute;
-        //         bottom: 0;
-        //         left: 75%;
-        //         transform: translateX(-75%);
-        //         object-fit: cover;
-        //     }
-        // }
-        // .nav-item-selected{
-        //     background: $item;
-        //     h6{
-        //         color: $gold;
-        //     }
-        //     img{
-        //         top: -40%;
-        //         left: 100%;
-        //     }
-        // }
-
-
-        // Текстовые плашки (5 шт.)
-        .main__item{
-            grid-column: span 3;
-            grid-row: span 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            column-gap: 100px;
-            padding: 37px 47px;
-            background: $item;
-            color: #fff;
-            border-radius: 25px;
-            .main__item-text{
-                display: flex;
-                flex-direction: column;
-                row-gap: 8px;
-                h3{
-                    font-size: 30px;
-                    font-weight: 600;
-                }
-                p{
-                    font-family: 'Gilroy';
-                    font-size: 17px;
-                    font-weight: 300;
-                    line-height: 170%;
-                    opacity: .9;
-                }
-            }
-            .main__item-btn{
-                background: $gold;
-                color: $btn;
-            }
-            .btn-selected{
-                background: $btn;
-                color: #BFBFBF; 
-            }
-
-            .main__item-info{
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                row-gap: 40px;
-            }
-            .main__item-time{
-                display: flex;
-                align-items: center;
-                column-gap: 8px;
-            }
-
-        }
-        .main__item:nth-child(4){
-            grid-row: span 2;
-            .main__item-text{
-                max-width: 700px;
-            }
-            .main__item-btn{
-                margin-top: auto;
-            }
-        }
-        .item-selected{
-            border: 1px solid rgba(252, 213, 53, .4);
-        }
-
     }
-
-
-
 }
 
 

@@ -1,0 +1,10 @@
+@import '../../../sass.config/vars.scss';
+
+.auth-buttons-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: 28px;
+    margin-top: 40px;
+}
+

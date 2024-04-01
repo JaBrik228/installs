@@ -1,0 +1,16 @@
+.main__item-text{
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    h3{
+        font-size: 30px;
+        font-weight: 600;
+    }
+    p{
+        font-family: 'Gilroy';
+        font-size: 17px;
+        font-weight: 300;
+        line-height: 170%;
+        opacity: .9;
+    }
+}

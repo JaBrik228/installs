@@ -1,0 +1,122 @@
+import './authPage.scss';
+
+import AuthWrapper from "../../authWrapper/AuthWrapper"
+import AuthLabel from "../../labels/authLabel/AuthLabel";
+
+import {ReactComponent as ProfileIcon} from '../../../resources/icons/profileIcon.svg';
+import {ReactComponent as KeyIcon} from '../../../resources/icons/keyIcon.svg';
+import AuthInput from "../../inputs/authInput/AuthInput";
+import { Formik } from "formik";
+import MainButton from "../../buttons/mainButton/MainButton";
+import AuthLink from "../../links/authLink/AuthLink";
+
+import * as Yup from 'yup';
+import TextSubtitle from '../../texts/textSubtitle/TextSubtitle';
+
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchAuth } from '../../../redux/slices/authSlice';
+import { useNavigate } from 'react-router';
+import LoadingSpinner from '../../loadingSpinner/LoadingSpinner';
+
+
+const initialValues = {
+    login: '',
+    password: ''
+}
+
+const validationSchema = Yup.object().shape({
+    login: Yup.string().required('Пожалуйста, введите ваш логин'),
+    password: Yup.string().required('Пожалуйста, введите ваш пароль'),
+});
+
+const errorStyle = {
+    marginLeft: '12px'
+}
+
+
+const AuthPage = () => {
+    const {status} = useSelector(state => state.auth);
+
+    const dispatch = useDispatch();
+
+    const loading = status === 'loading' ? <LoadingSpinner/> : null;
+
+    return (
+        <>
+            {loading}
+            <AuthWrapper title='Вход'>
+                <Formik
+                    initialValues={initialValues}
+                    validationSchema={validationSchema}
+                    onSubmit={(values, {setSubmitting, setFieldError}) => {
+                        dispatch(fetchAuth(values)).unwrap()
+                            .catch(() => {
+                                setFieldError('password', 'Неверный логин или пароль');
+                            });
+
+                        setSubmitting(false);
+                    }}
+                >
+                    {({
+                        isSubmitting, 
+                        handleSubmit, 
+                        handleChange, 
+                        handleBlur, 
+                        values,
+                        errors,
+                        touched
+                    }) => (
+                        <form onSubmit={handleSubmit}>
+                            <AuthLabel icon={<ProfileIcon/>}>Логин</AuthLabel>
+                            <AuthInput 
+                                onBlur={handleBlur}
+                                name='login' 
+                                value={values.login}
+                                onChange={handleChange}
+                                placeholder='Логин'
+                            />
+                            <TextSubtitle 
+                                style={errorStyle} 
+                                color='error'
+                            >
+                                {touched.login && errors.login}
+                            </TextSubtitle>
+
+                            <AuthLabel icon={<KeyIcon/>}>Пароль</AuthLabel>
+                            <AuthInput 
+                                name='password' 
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                value={values.password}
+                                type='password' 
+                                placeholder='Пароль'
+                            />
+                            <TextSubtitle 
+                                color='error'
+                                style={errorStyle} 
+                            >
+                                {touched.password && errors.password}
+                            </TextSubtitle>
+
+                            <div className="auth-buttons-wrapper">
+                                <AuthLink href='#'>Не помню пароль</AuthLink>
+                                <MainButton 
+                                    disabled={isSubmitting} 
+                                    type='submit'
+                                >Войти</MainButton>
+                            </div>
+                        </form>
+                    )}
+                </Formik>
+            </AuthWrapper>
+            <TextSubtitle style={{
+                textAlign: 'center',
+                marginTop: '25px',
+            }}>
+                Нет учётной записи? <AuthLink color='gold' href='/register'>Создать аккаунт</AuthLink>
+            </TextSubtitle>
+        </>
+    );
+};
+
+export default AuthPage;

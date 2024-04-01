@@ -1,0 +1,26 @@
+@import '../../sass.config/vars.scss';
+
+.main__nav-item-btns{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    .main__item-btn-first{
+        color: $gold;
+        background-color: $item;
+        cursor: default;
+        &:hover {
+            opacity: 1;
+        }
+    }
+    .main__item-btn-second{
+        background: $gold;
+        color: $btn;
+    }
+}
+@media(max-width: 1340px){
+    .main__nav-item-btns{
+        flex-direction: column;
+    }
+}

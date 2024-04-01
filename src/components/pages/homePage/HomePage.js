@@ -1,174 +1,53 @@
+import { Fragment, useEffect } from "react";
 import BlockItem from "../../blockItem/BlockItem";
+import DepositBlock from "../../depositBlock/DepositBlock";
 import MainLayout from "../../layouts/mainLayout/MainLayout";
+import fastNavItems from "./fastNavItems";
+import PromotionCard from "../../promotionCard/PromotionCard";
+import NewsCard from "../../newsCard/NewsCard";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchNews } from "../../../redux/slices/newsSlice";
+import LoadingSpinner from "../../loadingSpinner/LoadingSpinner";
 
 const HomePage = () => {
-    return (
-        <MainLayout>
-            <BlockItem isActive>
-                <div className="main__nav-item-btns">
-                    <a href="" className="btn main__item-btn-first">
-                        15.000 ₽
-                    </a>
-                    <a href="" className="btn main__item-btn-second">
-                        Пополнить
-                    </a>
-                </div>
-            </BlockItem>
-            <BlockItem></BlockItem>
-            <BlockItem></BlockItem>
+    const {news, status} = useSelector((state) => state.news);
 
-            <div className="main__item item-selected">
-                <div className="main__item-text">
-                    <h3>Акция на пополнение баланса</h3>
-                    <p>
-                        Акция при пополнении баланса на сумму 3000$ бонус в
-                        размере 1500$ 5000$ бонус в размере 3000$ 10000$ бонус в
-                        размере 10000$ Свыше 15000$ бонус x2 от суммы пополнения
-                        Для получения бонуса нужно пополнить ваш счет и написать
-                        в чат поддержки слово Бонус
-                    </p>
-                </div>
-                <a href="" className="btn main__item-btn btn-selected">
-                    До 8 марта
-                </a>
-            </div>
-            <div className="main__item">
-                <div className="main__item-text">
-                    <h3>Мы работаем, и на связи</h3>
-                    <p>
-                        Мы работаем, круглосуточно, но могут быть задержки в
-                        ответе нашей технической поддержки если вы можете то
-                        ожидайте Мы работаем, круглосуточно, но могут быть
-                        задержки в ответе нашей технической поддержки если вы
-                        можете то ожидайте
-                    </p>
-                </div>
-                <div className="main__item-info">
-                    <div className="main__item-time">
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 18 18"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <g opacity="0.8">
-                                <path
-                                    d="M8.98886 1.6853C13.0224 1.6853 16.2925 4.95543 16.2925 8.98892C16.2925 13.0224 13.0224 16.2925 8.98886 16.2925C4.95537 16.2925 1.68525 13.0224 1.68525 8.98892C1.68525 4.95543 4.95537 1.6853 8.98886 1.6853ZM5.61796 10.1126H8.98886C9.13787 10.1126 9.28077 10.0534 9.38613 9.948C9.49149 9.84264 9.55068 9.69974 9.55068 9.55074V4.49439C9.55068 4.34538 9.49149 4.20248 9.38613 4.09712C9.28077 3.99176 9.13787 3.93257 8.98886 3.93257C8.83986 3.93257 8.69696 3.99176 8.5916 4.09712C8.48624 4.20248 8.42705 4.34538 8.42705 4.49439V8.98892H5.61796C5.46896 8.98892 5.32606 9.04811 5.2207 9.15347C5.11534 9.25883 5.05615 9.40173 5.05615 9.55074C5.05615 9.69974 5.11534 9.84264 5.2207 9.948C5.32606 10.0534 5.46896 10.1126 5.61796 10.1126Z"
-                                    fill="#EBBD41"
-                                />
-                            </g>
-                        </svg>
-                        <span>2024-03-02</span>
-                    </div>
-                    <a href="" className="btn main__item-btn">
-                        Прочитать
-                    </a>
-                </div>
-            </div>
-            <div className="main__item">
-                <div className="main__item-text">
-                    <h3>Мы работаем, и на связи</h3>
-                    <p>
-                        Мы работаем, круглосуточно, но могут быть задержки в
-                        ответе нашей технической поддержки если вы можете то
-                        ожидайте Мы работаем, круглосуточно, но могут быть
-                        задержки в ответе нашей технической поддержки если вы
-                        можете то ожидайте
-                    </p>
-                </div>
-                <div className="main__item-info">
-                    <div className="main__item-time">
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 18 18"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <g opacity="0.8">
-                                <path
-                                    d="M8.98886 1.6853C13.0224 1.6853 16.2925 4.95543 16.2925 8.98892C16.2925 13.0224 13.0224 16.2925 8.98886 16.2925C4.95537 16.2925 1.68525 13.0224 1.68525 8.98892C1.68525 4.95543 4.95537 1.6853 8.98886 1.6853ZM5.61796 10.1126H8.98886C9.13787 10.1126 9.28077 10.0534 9.38613 9.948C9.49149 9.84264 9.55068 9.69974 9.55068 9.55074V4.49439C9.55068 4.34538 9.49149 4.20248 9.38613 4.09712C9.28077 3.99176 9.13787 3.93257 8.98886 3.93257C8.83986 3.93257 8.69696 3.99176 8.5916 4.09712C8.48624 4.20248 8.42705 4.34538 8.42705 4.49439V8.98892H5.61796C5.46896 8.98892 5.32606 9.04811 5.2207 9.15347C5.11534 9.25883 5.05615 9.40173 5.05615 9.55074C5.05615 9.69974 5.11534 9.84264 5.2207 9.948C5.32606 10.0534 5.46896 10.1126 5.61796 10.1126Z"
-                                    fill="#EBBD41"
-                                />
-                            </g>
-                        </svg>
-                        <span>2024-03-02</span>
-                    </div>
-                    <a href="" className="btn main__item-btn btn-selected">
-                        Прочитано
-                    </a>
-                </div>
-            </div>
-            <div className="main__item">
-                <div className="main__item-text">
-                    <h3>Мы работаем, и на связи</h3>
-                    <p>
-                        Мы работаем, круглосуточно, но могут быть задержки в
-                        ответе нашей технической поддержки если вы можете то
-                        ожидайте Мы работаем, круглосуточно, но могут быть
-                        задержки в ответе нашей технической поддержки если вы
-                        можете то ожидайте
-                    </p>
-                </div>
-                <div className="main__item-info">
-                    <div className="main__item-time">
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 18 18"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <g opacity="0.8">
-                                <path
-                                    d="M8.98886 1.6853C13.0224 1.6853 16.2925 4.95543 16.2925 8.98892C16.2925 13.0224 13.0224 16.2925 8.98886 16.2925C4.95537 16.2925 1.68525 13.0224 1.68525 8.98892C1.68525 4.95543 4.95537 1.6853 8.98886 1.6853ZM5.61796 10.1126H8.98886C9.13787 10.1126 9.28077 10.0534 9.38613 9.948C9.49149 9.84264 9.55068 9.69974 9.55068 9.55074V4.49439C9.55068 4.34538 9.49149 4.20248 9.38613 4.09712C9.28077 3.99176 9.13787 3.93257 8.98886 3.93257C8.83986 3.93257 8.69696 3.99176 8.5916 4.09712C8.48624 4.20248 8.42705 4.34538 8.42705 4.49439V8.98892H5.61796C5.46896 8.98892 5.32606 9.04811 5.2207 9.15347C5.11534 9.25883 5.05615 9.40173 5.05615 9.55074C5.05615 9.69974 5.11534 9.84264 5.2207 9.948C5.32606 10.0534 5.46896 10.1126 5.61796 10.1126Z"
-                                    fill="#EBBD41"
-                                />
-                            </g>
-                        </svg>
-                        <span>2024-03-02</span>
-                    </div>
-                    <a href="" className="btn main__item-btn btn-selected">
-                        Прочитано
-                    </a>
-                </div>
-            </div>
-            <div className="main__item">
-                <div className="main__item-text">
-                    <h3>Мы работаем, и на связи</h3>
-                    <p>
-                        Мы работаем, круглосуточно, но могут быть задержки в
-                        ответе нашей технической поддержки если вы можете то
-                        ожидайте Мы работаем, круглосуточно, но могут быть
-                        задержки в ответе нашей технической поддержки если вы
-                        можете то ожидайте
-                    </p>
-                </div>
-                <div className="main__item-info">
-                    <div className="main__item-time">
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 18 18"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <g opacity="0.8">
-                                <path
-                                    d="M8.98886 1.6853C13.0224 1.6853 16.2925 4.95543 16.2925 8.98892C16.2925 13.0224 13.0224 16.2925 8.98886 16.2925C4.95537 16.2925 1.68525 13.0224 1.68525 8.98892C1.68525 4.95543 4.95537 1.6853 8.98886 1.6853ZM5.61796 10.1126H8.98886C9.13787 10.1126 9.28077 10.0534 9.38613 9.948C9.49149 9.84264 9.55068 9.69974 9.55068 9.55074V4.49439C9.55068 4.34538 9.49149 4.20248 9.38613 4.09712C9.28077 3.99176 9.13787 3.93257 8.98886 3.93257C8.83986 3.93257 8.69696 3.99176 8.5916 4.09712C8.48624 4.20248 8.42705 4.34538 8.42705 4.49439V8.98892H5.61796C5.46896 8.98892 5.32606 9.04811 5.2207 9.15347C5.11534 9.25883 5.05615 9.40173 5.05615 9.55074C5.05615 9.69974 5.11534 9.84264 5.2207 9.948C5.32606 10.0534 5.46896 10.1126 5.61796 10.1126Z"
-                                    fill="#EBBD41"
-                                />
-                            </g>
-                        </svg>
-                        <span>2024-03-02</span>
-                    </div>
-                    <a href="" className="btn main__item-btn btn-selected">
-                        Прочитано
-                    </a>
-                </div>
-            </div>
-        </MainLayout>
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(fetchNews());
+    }, []);
+
+    const blockItems = fastNavItems.map(({type, content, icon, bgImage, title, href}, i) => {
+        if (type === 'deposit') {
+            return (
+                <Fragment key={i}>
+                    {content}
+                </Fragment>
+            );
+        }
+
+        return (
+            <BlockItem href={href} key={i} isLink icon={icon} bgImage={bgImage} title={title} />
+        );
+    });
+
+    const newsItems = status === 'idle' ? news.map(({title, text, is_readed: isReaded, date}) => {
+        return <NewsCard title={title} descr={text} isReaded={isReaded} time={date}/>
+    }) : null;
+
+    const loading = status === 'loading' ? <LoadingSpinner/> : null;
+
+    return (
+        <>
+            <MainLayout>
+                {blockItems}
+
+                <PromotionCard title={`hell`} descr='Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor, suscipit. Maiores alias esse optio amet, ab distinctio unde molestiae odio, suscipit eligendi nam error dolorum doloribus ducimus excepturi fuga inventore.' buttonText='8 march'/>
+                {newsItems}
+            </MainLayout>
+            {loading}
+        </>
     );
 };
 

@@ -6,26 +6,26 @@ const leftMenuList = [
         title: "Home",
         href: "/home",
     },
-    {
-        icon: <WalletIcon />,
-        title: "nothome",
-        href: "/d",
-    },
-    {
-        icon: <WalletIcon />,
-        title: "nothome",
-        href: "/d",
-    },
-    {
-        icon: <WalletIcon />,
-        title: "nothome",
-        href: "/d",
-    },
-    {
-        icon: <WalletIcon />,
-        title: "nothome",
-        href: "/d",
-    },
+    // {
+    //     icon: <WalletIcon />,
+    //     title: "nothome",
+    //     href: "/d",
+    // },
+    // {
+    //     icon: <WalletIcon />,
+    //     title: "nothome",
+    //     href: "/d",
+    // },
+    // {
+    //     icon: <WalletIcon />,
+    //     title: "nothome",
+    //     href: "/d",
+    // },
+    // {
+    //     icon: <WalletIcon />,
+    //     title: "nothome",
+    //     href: "/d",
+    // },
 ];
 
 export default leftMenuList;

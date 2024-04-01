@@ -3,14 +3,17 @@ import "./menu.scss";
 import { ReactComponent as Logo } from "../../resources/icons/logo.svg";
 
 import menuList from "./menuList";
+import { useSelector } from "react-redux";
 
 const Menu = () => {
-    const menuItems = menuList.map(({ type, content, href }) => {
+    const {isAuth} = useSelector(state => state.auth);
+
+    const menuItems = menuList.map(({ type, content, href }, i) => {
         if (type === "notifications") {
-            return <li>{content}</li>;
+            return <li key={i}>{content}</li>;
         }
         return (
-            <li>
+            <li key={i}>
                 <a href={href}>{content}</a>
             </li>
         );
@@ -26,7 +29,7 @@ const Menu = () => {
                                 <Logo />
                             </a>
                         </div>
-                        <ul className="header__account-info">{menuItems}</ul>
+                        {isAuth ? <ul className="header__account-info">{menuItems}</ul> : null}
                     </div>
                 </div>
             </div>

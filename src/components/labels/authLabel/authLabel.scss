@@ -1,0 +1,16 @@
+@import '../../../sass.config/vars.scss';
+
+.auth-label {
+    height: 27px;
+    color: $white;
+    font-size: 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-top: 40px;
+    &-icon, &-icon > svg {
+        color: $gold;
+        height: 17px;
+    }
+}

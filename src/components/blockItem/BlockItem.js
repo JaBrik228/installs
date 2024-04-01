@@ -1,27 +1,22 @@
 import "./blockItem.scss";
 
-const BlockItem = ({ title, icon, image, isActive, children }) => {
+const BlockItem = ({ title, icon, bgImage, isActive, className, isLink, href, children }) => {
+    const Component = isLink ? 'a' : 'div';
+
     return (
-        <div
+        <Component
+            href={isLink ? href : ''}
             className={`main__nav-item ${
-                isActive ? "nav-item-selected" : null
-            }`}
+                isActive ? "selected" : ''
+            } ${className ?? ''}`}
         >
             <div className="main__nav-item-title">
                 {icon}
                 <h6>{title}</h6>
             </div>
-            {/* <div className="main__nav-item-btns">
-                <a href="" className="btn main__item-btn-first">
-                    15.000 ₽
-                </a>
-                <a href="" className="btn main__item-btn-second">
-                    Пополнить
-                </a>
-            </div> */}
             {children}
-            <img src={image} alt="" />
-        </div>
+            <img src={bgImage} alt="" />
+        </Component>
     );
 };
 

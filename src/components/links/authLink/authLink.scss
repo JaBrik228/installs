@@ -1,0 +1,23 @@
+@import '../../../sass.config/vars.scss';
+
+.auth-link {
+    color: $white;
+    font-size: 16.36px;
+    font-weight: 500;
+    &-gold {
+        color: $gold;
+        &:visited {
+            color: $gold !important;
+        }
+    }
+    text-decoration: none;
+    opacity: .6;
+    &:visited {
+        color: $white;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    &:hover {
+        opacity: 1;
+    }
+}

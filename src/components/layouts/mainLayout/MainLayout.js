@@ -6,14 +6,14 @@ import LeftMenu from "../../leftMenu/LeftMenu";
 const MainLayout = ({ children }) => {
     return (
         <main>
-            <section class="main">
-                <div class="container">
-                    <div class="main__body">
+            <section className="main">
+                <div className="container">
+                    <div className="main__body">
                         <LeftMenu />
 
-                        <div class="main__block">
+                        <div className="main__block">
                             <BackButton />
-                            <div class="main__content">{children}</div>
+                            <div className="main__content">{children}</div>
                         </div>
                     </div>
                 </div>

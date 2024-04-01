@@ -1,0 +1,15 @@
+@import '../../../sass.config/vars.scss';
+
+.auth-input {
+    background: $item;
+    border-radius: 20px;
+    color: $white;
+    padding: 26px 29px;
+    font-size: 16px;
+    letter-spacing: 1;
+    width: 100%;
+    height: 71px;
+    &::placeholder {
+        opacity: .25;
+    }
+}
