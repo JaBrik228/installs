@@ -1,22 +1,35 @@
 import "./mainButton.scss";
 
-const MainButton = ({ 
-    isSelected, 
-    className, 
-    children, 
-    type, 
-    style, 
-    disabled,
-    isLink, 
-    onClick, 
-    href 
-}) => {
-    const classNames = `btn ${isSelected ? "btn-selected" : null} ${className}`;
+import { useMediaQuery } from "react-responsive";
 
-    const Component = isLink ? 'a' : 'button';
+const MainButton = ({
+    isSelected,
+    name,
+    color,
+    className,
+    children,
+    type,
+    style,
+    disabled,
+    isLink,
+    onClick,
+    href,
+}) => {
+    const colorAsClass = color ? `btn-${color}` : "";
+    const classNames = `btn ${isSelected ? "btn-selected" : ""} ${
+        className ?? ""
+    } ${colorAsClass}`;
+
+    const Component = isLink ? "a" : "button";
 
     return (
-        <Component type={type} onClick={onClick} style={style} href={isLink ? href : null}
+        <Component
+            type={type}
+            disabled={disabled}
+            onClick={onClick}
+            name={name}
+            style={style}
+            href={isLink ? href : ""}
             className={classNames}
         >
             {children}

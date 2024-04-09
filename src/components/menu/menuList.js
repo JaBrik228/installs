@@ -6,17 +6,17 @@ const menuList = [
     {
         type: "balance",
         content: <Balance />,
-        href: "#",
+        href: "/",
     },
     {
         type: "notifications",
         content: <NotificationsButton />,
-        href: "#",
+        href: "/",
     },
     {
         type: "profile",
         content: <ProfileIcon />,
-        href: "#",
+        href: "/",
     },
 ];
 

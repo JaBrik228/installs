@@ -1,9 +1,15 @@
-import './paper.scss';
+import "./paper.scss";
 
+const Paper = ({ outlined, style, className, color, children }) => {
+    const colorAsClass = color ? `main__item-${color}` : "";
 
-const Paper = ({outlined, style, className, children}) => {
     return (
-        <div style={style} className={`main__item ${outlined ? 'outlined' : ''} ${className ?? ''}`}>
+        <div
+            style={style}
+            className={`main__item ${
+                outlined ? "outlined" : ""
+            } ${colorAsClass} ${className ?? ""}`}
+        >
             {children}
         </div>
     );

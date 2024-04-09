@@ -1,14 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import auth, { setIsAuth } from "../slices/authSlice";
-import news from "../slices/newsSlice";
-import user from "../slices/userSlice";
+import { auth, setIsAuth, news, user, mobileMenu, loading } from "../slices";
 
 import { setupAxiosInterceptors } from "../../configs/api.config";
 
 const store = configureStore({
-    reducer: {auth, news, user},
-    devTools: true
+    reducer: { auth, news, user, mobileMenu, loading },
+    devTools: true,
 });
 
 setupAxiosInterceptors(store, setIsAuth);

@@ -1,16 +1,18 @@
-import { ReactComponent as WalletIcon } from "../../resources/icons/walletIcon.svg";
+// import { ReactComponent as WalletIcon } from "../../resources/icons/walletIcon.svg";
+import { ReactComponent as HomeIcon } from "../../resources/icons/homeIcon.svg";
+import { ReactComponent as BuyIcon } from "../../resources/icons/buyIcon.svg";
 
 const leftMenuList = [
     {
-        icon: <WalletIcon />,
-        title: "Home",
+        icon: <HomeIcon />,
+        title: "Главная",
         href: "/home",
     },
-    // {
-    //     icon: <WalletIcon />,
-    //     title: "nothome",
-    //     href: "/d",
-    // },
+    {
+        icon: <BuyIcon />,
+        title: "Купить",
+        href: "/buy",
+    },
     // {
     //     icon: <WalletIcon />,
     //     title: "nothome",

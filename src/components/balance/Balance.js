@@ -4,14 +4,14 @@ import { ReactComponent as WalletIcon } from "../../resources/icons/walletIcon.s
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "../../redux/slices/userSlice";
-import LoadingSpinner from "../loadingSpinner/LoadingSpinner";
+import useShowLoading from "../../hooks/useShowLoading";
 
 // const balanceAmount = 200;
 
-const Balance = ({color}) => {
-    const colorClassName = color ? `balance-${color}` : '';
+const Balance = ({ color, withoutIcon }) => {
+    const colorClassName = color ? `balance-${color}` : "";
 
-    const {balance, status} = useSelector(state => state.user);
+    const { balance, status } = useSelector((state) => state.user);
 
     const dispatch = useDispatch();
 
@@ -19,15 +19,18 @@ const Balance = ({color}) => {
         dispatch(fetchBalance());
     }, []);
 
-    const loading = status === 'loading' ? <LoadingSpinner/> : null;
+    const setLoading = useShowLoading();
+
+    useEffect(() => {
+        setLoading(status === "loading");
+    }, [status]);
 
     return (
         <>
             <div className={`balance ${colorClassName}`}>
-                <WalletIcon />
-                <span>{balance && status === 'idle' ? balance : 0} $</span>
+                {withoutIcon ? null : <WalletIcon />}
+                <span>{balance && status === "idle" ? balance : 0} $</span>
             </div>
-            {loading}
         </>
     );
 };

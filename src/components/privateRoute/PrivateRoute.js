@@ -1,29 +1,28 @@
-import { useSelector } from "react-redux"
+import { useSelector } from "react-redux";
 import { Navigate, Outlet, Route } from "react-router";
 
 import LoadingSpinner from "../loadingSpinner/LoadingSpinner";
 
-
 const PrivateRoute = () => {
-    const {status, isAuth} = useSelector(state => state.auth);
+    const { status, isAuth } = useSelector((state) => state.auth);
 
-    if (isAuth && status === 'idle') {
+    if (isAuth && status === "idle") {
         return (
             <>
-                <Outlet/>
+                <Outlet />
             </>
         );
     }
 
-    if (status !== 'loading' && !isAuth) {
+    if (status !== "loading" && !isAuth) {
         return (
             <>
-                <Navigate to='/login' />
+                <Navigate to="/login" />
             </>
         );
     }
 
-    return <LoadingSpinner/>;
+    return <LoadingSpinner />;
 };
 
 export default PrivateRoute;

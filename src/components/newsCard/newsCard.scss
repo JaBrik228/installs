@@ -1,22 +1,104 @@
-.main__item-text{
-    display: flex;
-    flex-direction: column;
-    row-gap: 8px;
-    h3{
-        font-size: 30px;
-        font-weight: 600;
+@import '../../sass.config/vars.scss';
+
+.main__item {
+    margin-top: 10px;
+    &-text{
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
+        h3{
+            font-size: 30px;
+            font-weight: 600;
+        }
+        p{
+            font-family: 'Gilroy';
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 170%;
+            opacity: .9;
+        }
     }
-    p{
-        font-family: 'Gilroy';
-        font-size: 17px;
-        font-weight: 300;
-        line-height: 170%;
-        opacity: .9;
+    &-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        row-gap: 40px;
+    }
+    &-icon {
+        display: none;
     }
 }
-.main__item-info{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    row-gap: 40px;
+
+@media screen and (max-width: 768px) {
+    .news_card.main__item {
+        background-color: inherit;
+        border-bottom: $darkGold 0.1px solid;
+        padding: 0;
+        padding-bottom: 10px;
+        border-radius: 0;
+        align-items: flex-start;
+        column-gap: 5px;
+        .main__item-text{
+            row-gap: 10px;
+            h3{
+                font-size: 25px;
+                line-height: 1;
+            }
+            p{
+                font-size: 16px;
+                line-height: 1;
+            }
+        }
+        .main__item-icon {
+            position: relative;
+            background-color: $item;
+            border-radius: 50px;
+            padding: 0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            & > svg {
+                color: $gold;
+                transform: rotate(-8deg);
+                width: 35px;
+                height: 35px;
+            }
+            align-items: center;
+            &.active {
+                &::after {
+                    display: block;
+                    content: '';
+                    position: absolute;
+                    bottom: 3px;
+                    right: 7px;
+                    background-color: $gold;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 100%;
+                    box-shadow: 0 0 0 0 $darkGold;
+                    transform: scale(1);
+                    animation: pulse 2s infinite;
+                }
+            }
+        }
+    }
+}
+
+
+@keyframes pulse {
+	0% {
+		transform: scale(0.95);
+		box-shadow: 0 0 0 0 $darkGold;
+	}
+
+	60% {
+		transform: scale(1);
+		box-shadow: 0 0 0 7px $darkGold;
+	}
+
+	100% {
+		transform: scale(0.95);
+		box-shadow: 0 0 0 0 $darkGold;
+	}
 }

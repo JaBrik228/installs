@@ -1,12 +1,15 @@
-import './timeItem.scss';
+import "./timeItem.scss";
 
-import {ReactComponent as TimeIcon} from '../../resources/icons/timeIcon.svg';
+import { ReactComponent as TimeIcon } from "../../resources/icons/timeIcon.svg";
 
+import { useMediaQuery } from "react-responsive";
 
-const TimeItem = ({time}) => {
+const TimeItem = ({ time }) => {
+    const isMobile = useMediaQuery({ maxWidth: 768 });
+
     return (
         <div className="time-item">
-            <TimeIcon/> <span>{time}</span>
+            {!isMobile ? <TimeIcon /> : null} <span>{time}</span>
         </div>
     );
 };

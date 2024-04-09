@@ -1,32 +1,62 @@
-import './newsCard.scss';
+import "./newsCard.scss";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import Paper from "../paper/Paper"
-import TimeItem from '../timeItem/TimeItem';
-import MainButton from '../buttons/mainButton/MainButton';
+import { ReactComponent as Ring } from "../../resources/icons/notifications.svg";
 
+import Paper from "../paper/Paper";
+import TimeItem from "../timeItem/TimeItem";
+import MainButton from "../buttons/mainButton/MainButton";
 
-const NewsCard = ({title, descr, time, isReaded}) => {
+import { useMediaQuery } from "react-responsive";
+
+const NewsCard = ({ title, descr, time, isReaded }) => {
     const [isNewsReaded, setIsNewsReaded] = useState(isReaded);
 
-    const buttonText = isNewsReaded ? 'Прочитано' : 'Прочитать';
+    const isMobile = useMediaQuery({ maxWidth: 768 });
+
+    const buttonText = isNewsReaded ? "Прочитано" : "Прочитать";
 
     const toggleNewsReaded = () => {
-        setIsNewsReaded(isReaded => !isReaded);
+        setIsNewsReaded((isReaded) => !isReaded);
     };
 
     return (
-        <Paper style={{
-            gridRow: 'span 1'
-        }}>
-            <div className="main__item-text">
-                <h3>{title}</h3>
-                <p>{descr}</p>
+        <Paper
+            className="news_card"
+            style={{
+                gridRow: "span 1",
+            }}
+        >
+            <div
+                style={{
+                    display: "flex",
+                    columnGap: "20px",
+                }}
+            >
+                <div
+                    className={`main__item-icon ${
+                        !isNewsReaded ? " active" : ""
+                    }`}
+                >
+                    <Ring />
+                </div>
+                <div className="main__item-text">
+                    <h3>{title}</h3>
+                    <p>{descr}</p>
+                </div>
             </div>
+
             <div className="main__item-info">
                 <TimeItem time={time} />
-                <MainButton onClick={toggleNewsReaded} isSelected={isNewsReaded}>{buttonText}</MainButton>
+                {!isMobile ? (
+                    <MainButton
+                        onClick={toggleNewsReaded}
+                        isSelected={isNewsReaded}
+                    >
+                        {buttonText}
+                    </MainButton>
+                ) : null}
             </div>
         </Paper>
     );

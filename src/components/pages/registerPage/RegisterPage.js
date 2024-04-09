@@ -1,209 +1,230 @@
-import './registerPage.scss';
+import "./registerPage.scss";
 
-import AuthWrapper from "../../authWrapper/AuthWrapper"
+import AuthWrapper from "../../authWrapper/AuthWrapper";
 import AuthLabel from "../../labels/authLabel/AuthLabel";
 
-import {ReactComponent as ProfileIcon} from '../../../resources/icons/profileIcon.svg';
-import {ReactComponent as KeyIcon} from '../../../resources/icons/keyIcon.svg';
+import { ReactComponent as ProfileIcon } from "../../../resources/icons/profileIcon.svg";
+import { ReactComponent as KeyIcon } from "../../../resources/icons/keyIcon.svg";
 import AuthInput from "../../inputs/authInput/AuthInput";
 import { Formik } from "formik";
 import MainButton from "../../buttons/mainButton/MainButton";
 import AuthLink from "../../links/authLink/AuthLink";
 
-import * as Yup from 'yup';
-import TextSubtitle from '../../texts/textSubtitle/TextSubtitle';
-import InputSelect from '../../inputs/select/Select';
-import InstallsService from '../../../services/InstallsService';
-import { useNavigate } from 'react-router';
-
+import * as Yup from "yup";
+import TextSubtitle from "../../texts/textSubtitle/TextSubtitle";
+import InputSelect from "../../inputs/select/Select";
+import InstallsService from "../../../services/InstallsService";
+import { useNavigate } from "react-router";
+import Checkbox from "../../inputs/checkbox/Checkbox";
 
 const initialValues = {
-    login: '',
-    password: '',
-    passwordConfirm: '',
-    contactType: '',
-    contactValue: '',
-    inviteCode: ''
-}
-
+    login: "",
+    password: "",
+    passwordConfirm: "",
+    contactType: "",
+    contactValue: "",
+    inviteCode: "",
+};
 
 const validationSchema = Yup.object().shape({
-    login: Yup.string().required('Пожалуйста, введите ваш логин'),
+    login: Yup.string().required("Пожалуйста, введите ваш логин"),
     password: Yup.string()
-        .min(8, 'Пароль должен содержать минимум 8 символов')
-        .matches(/[a-z]/, 'Пароль должен содержать хотя бы одну строчную букву')
-        .matches(/[A-Z]/, 'Пароль должен содержать хотя бы одну заглавную букву')
-        .matches(/[0-9]/, 'Пароль должен содержать хотя бы одну цифру')
-        .matches(/[^A-Za-z0-9]/, 'Пароль должен содержать хотя бы один спецсимвол')
-        .required('Пароль обязателен к заполнению'),
+        .min(8, "Пароль должен содержать минимум 8 символов")
+        .matches(/[a-z]/, "Пароль должен содержать хотя бы одну строчную букву")
+        .matches(
+            /[A-Z]/,
+            "Пароль должен содержать хотя бы одну заглавную букву"
+        )
+        .matches(/[0-9]/, "Пароль должен содержать хотя бы одну цифру")
+        .matches(
+            /[^A-Za-z0-9]/,
+            "Пароль должен содержать хотя бы один спецсимвол"
+        )
+        .required("Пароль обязателен к заполнению"),
     passwordConfirm: Yup.string()
-        .required('Повторите пароль')
-        .oneOf([Yup.ref('password'), null], 'Пароли должны совпадать'),
-    contactType: Yup.object()
-        .required('Пожалуйста, введите свои контактные данные'),
+        .required("Повторите пароль")
+        .oneOf([Yup.ref("password"), null], "Пароли должны совпадать"),
+    contactType: Yup.object().required(
+        "Пожалуйста, введите свои контактные данные"
+    ),
     contactValue: Yup.string()
-        .required('Пожалуйста, введите свои контактные данные')
+        .required("Пожалуйста, введите свои контактные данные")
         .test(
-            'is-tg-or-jabber',
-            'Введите корректный Telegram или Jabber',
-            function(value) {
+            "is-tg-or-jabber",
+            "Введите корректный Telegram или Jabber",
+            function (value) {
                 const tgPattern = /^@[A-Za-z0-9_]{5,}$/;
                 const jabberPattern = /^[^@]+@[^@]+\.[^@]+$/;
 
-                return this.parent.contactType.value === 'jabber' ? jabberPattern.test(value) : tgPattern.test(value);
+                return this.parent.contactType.value === "jabber"
+                    ? jabberPattern.test(value)
+                    : tgPattern.test(value);
             }
         ),
     inviteCode: Yup.string(),
 });
 
 const errorStyle = {
-    marginLeft: '12px'
-}
+    marginLeft: "12px",
+};
 
-const {userRegister} = new InstallsService();
+const { userRegister } = new InstallsService();
 
 const RegisterPage = () => {
     const navigate = useNavigate();
 
     return (
         <>
-            <AuthWrapper title='Регистрация'>
+            <AuthWrapper title="Регистрация">
                 <Formik
                     initialValues={initialValues}
                     validationSchema={validationSchema}
-                    onSubmit={(values, {setSubmitting}) => {
+                    onSubmit={(values, { setSubmitting }) => {
                         const registerData = {
                             login: values.login,
                             password: values.password,
-                            contact: values.contactValue
-                        }
+                            contact: values.contactValue,
+                        };
 
                         userRegister(registerData)
                             .then(() => {
-                                navigate('/login');
+                                navigate("/login");
                             })
                             .catch((e) => {
-                                console.log(e)
+                                console.log(e);
                             });
-                        
+
                         setSubmitting(false);
                     }}
                 >
                     {({
-                        isSubmitting, 
-                        handleSubmit, 
+                        isSubmitting,
+                        handleSubmit,
                         setFieldValue,
-                        handleChange, 
-                        handleBlur, 
+                        handleChange,
+                        handleBlur,
                         values,
                         errors,
-                        touched
+                        touched,
                     }) => (
                         <form onSubmit={handleSubmit}>
-                            <AuthLabel icon={<ProfileIcon/>}>Логин</AuthLabel>
-                            <AuthInput 
+                            <AuthLabel icon={<ProfileIcon />}>Логин</AuthLabel>
+                            <AuthInput
                                 onBlur={handleBlur}
-                                name='login' 
+                                name="login"
                                 value={values.login}
                                 onChange={handleChange}
-                                placeholder='Логин'
+                                placeholder="Логин"
                             />
-                            <TextSubtitle 
-                                style={errorStyle} 
-                                color='error'
-                            >
+                            <TextSubtitle style={errorStyle} color="error">
                                 {touched.login && errors.login}
                             </TextSubtitle>
 
-                            <AuthLabel icon={<KeyIcon/>}>Пароль</AuthLabel>
-                            <AuthInput 
-                                name='password' 
+                            <AuthLabel icon={<KeyIcon />}>Пароль</AuthLabel>
+                            <AuthInput
+                                name="password"
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 value={values.password}
-                                type='password' 
-                                placeholder='Пароль'
+                                type="password"
+                                placeholder="Пароль"
                             />
-                            <TextSubtitle 
-                                color='error'
-                                style={errorStyle} 
-                            >
+                            <TextSubtitle color="error" style={errorStyle}>
                                 {touched.password && errors.password}
                             </TextSubtitle>
 
-                            <AuthLabel icon={<KeyIcon/>}>Повтор пароля</AuthLabel>
-                            <AuthInput 
-                                name='passwordConfirm' 
+                            <AuthLabel icon={<KeyIcon />}>
+                                Повтор пароля
+                            </AuthLabel>
+                            <AuthInput
+                                name="passwordConfirm"
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 value={values.passwordConfirm}
-                                type='password' 
-                                placeholder='Повтор пароля'
+                                type="password"
+                                placeholder="Повтор пароля"
                             />
-                            <TextSubtitle 
-                                color='error'
-                                style={errorStyle} 
-                            >
-                                {touched.passwordConfirm && errors.passwordConfirm}
+                            <TextSubtitle color="error" style={errorStyle}>
+                                {touched.passwordConfirm &&
+                                    errors.passwordConfirm}
                             </TextSubtitle>
 
                             <AuthLabel>Контакт для связи</AuthLabel>
-                            <div className='contact-wrapper'>
-                                <InputSelect value={values.contactType} name='contactType' onChange={(e) => {
-                                    setFieldValue('contactType', e);
-                                }} options={[{value: 'jabber', label: 'Jabber'}, {value: 'telegram', label: 'Telegram'}]}/>
-                                <AuthInput 
-                                    name='contactValue' 
+                            <div className="contact-wrapper">
+                                <InputSelect
+                                    value={values.contactType}
+                                    name="contactType"
+                                    placeholder={"Соцсеть"}
+                                    onChange={(e) => {
+                                        setFieldValue("contactType", e);
+                                    }}
+                                    options={[
+                                        { value: "jabber", label: "Jabber" },
+                                        {
+                                            value: "telegram",
+                                            label: "Telegram",
+                                        },
+                                    ]}
+                                />
+                                <AuthInput
+                                    name="contactValue"
                                     onChange={handleChange}
                                     onBlur={handleBlur}
                                     value={values.contactValue}
-                                    type='text' 
-                                    placeholder='Контакт'
+                                    type="text"
+                                    placeholder="Контакт"
                                 />
                             </div>
-                            <TextSubtitle 
-                                color='error'
-                                style={errorStyle} 
-                            >
+                            <TextSubtitle color="error" style={errorStyle}>
                                 {touched.contactValue && errors.contactValue}
                             </TextSubtitle>
 
-
                             <AuthLabel>Код приглашения</AuthLabel>
-                            <AuthInput 
-                                name='inviteCode' 
+                            <AuthInput
+                                name="inviteCode"
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 value={values.inviteCode}
-                                type='text' 
-                                placeholder='Код приглашения'
+                                type="text"
+                                placeholder="Код приглашения"
                             />
-                            <TextSubtitle 
-                                color='error'
-                                style={errorStyle} 
-                            >
+                            <TextSubtitle color="error" style={errorStyle}>
                                 {touched.inviteCode && errors.inviteCode}
                             </TextSubtitle>
 
-                            <div className="auth-buttons-wrapper">
-                                {/* <AuthLink href='#'>Не помню пароль</AuthLink> */}
-                                <MainButton 
-                                    disabled={isSubmitting} 
-                                    type='submit'
+                            <div className="auth-buttons-wrapper register">
+                                {/*  */}
+                                <Checkbox>
+                                    Я прочитал и принимаю <br />
+                                    <AuthLink color="gold" href="#">
+                                        правила сервиса
+                                    </AuthLink>
+                                </Checkbox>
+                                <MainButton
+                                    disabled={isSubmitting}
+                                    type="submit"
                                     onClick={() => {
-                                        console.log(errors)
+                                        console.log(errors);
                                     }}
-                                >Создать</MainButton>
+                                >
+                                    Создать
+                                </MainButton>
                             </div>
                         </form>
                     )}
                 </Formik>
             </AuthWrapper>
-            <TextSubtitle style={{
-                textAlign: 'center',
-                marginTop: '25px',
-            }}>
-                Есть учётная запись? <AuthLink color='gold' href='/login'>Войти</AuthLink>
+            <TextSubtitle
+                style={{
+                    textAlign: "center",
+                    marginTop: "25px",
+                    padingBottom: "25px",
+                }}
+            >
+                Есть учётная запись?{" "}
+                <AuthLink color="gold" href="/login">
+                    Войти
+                </AuthLink>
             </TextSubtitle>
         </>
     );

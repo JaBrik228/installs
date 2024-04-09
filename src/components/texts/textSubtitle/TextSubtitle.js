@@ -1,12 +1,12 @@
-import './textSubtitle.scss';
+import "./textSubtitle.scss";
 
-const TextSubtitle = ({component = 'div', style, color, children}) => {
+const TextSubtitle = ({ component = "div", style, color, children }) => {
     const Component = component;
 
-    const colorAsClass = color ? `text-${color}` : '';
+    const colorAsClass = color ? `subtitle-${color}` : "";
 
     return (
-        <Component style={style} className={`text ${colorAsClass}`}>
+        <Component style={style} className={`subtitle ${colorAsClass}`}>
             {children}
         </Component>
     );

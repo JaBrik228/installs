@@ -1,5 +1,14 @@
+@import '../../sass.config/vars.scss';
+
 .time-item{
     display: flex;
     align-items: center;
     column-gap: 8px;
+}
+
+@media (max-width: 768px) {
+    .time-item{
+        color: $orange;
+    }
+    
 }

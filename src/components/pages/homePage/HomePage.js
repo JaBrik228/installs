@@ -1,52 +1,91 @@
+import "./homePage.scss";
+
 import { Fragment, useEffect } from "react";
+
+import { useDispatch, useSelector } from "react-redux";
+
+import { fetchNews } from "../../../redux/slices/newsSlice";
+
+import { useMediaQuery } from "react-responsive";
+
 import BlockItem from "../../blockItem/BlockItem";
-import DepositBlock from "../../depositBlock/DepositBlock";
 import MainLayout from "../../layouts/mainLayout/MainLayout";
 import fastNavItems from "./fastNavItems";
 import PromotionCard from "../../promotionCard/PromotionCard";
 import NewsCard from "../../newsCard/NewsCard";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchNews } from "../../../redux/slices/newsSlice";
-import LoadingSpinner from "../../loadingSpinner/LoadingSpinner";
+import useShowLoading from "../../../hooks/useShowLoading";
 
 const HomePage = () => {
-    const {news, status} = useSelector((state) => state.news);
+    const { news, status } = useSelector((state) => state.news);
+
+    const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
 
     const dispatch = useDispatch();
+
+    const setLoading = useShowLoading();
+
+    useEffect(() => {
+        setLoading(status === "loading");
+    }, [status]);
 
     useEffect(() => {
         dispatch(fetchNews());
     }, []);
 
-    const blockItems = fastNavItems.map(({type, content, icon, bgImage, title, href}, i) => {
-        if (type === 'deposit') {
-            return (
-                <Fragment key={i}>
-                    {content}
-                </Fragment>
-            );
+    const filtredItems = fastNavItems.filter(({ type }) => {
+        if (type === "deposit" && isMobile) {
+            return false;
         }
 
-        return (
-            <BlockItem href={href} key={i} isLink icon={icon} bgImage={bgImage} title={title} />
-        );
+        return true;
     });
 
-    const newsItems = status === 'idle' ? news.map(({title, text, is_readed: isReaded, date}) => {
-        return <NewsCard title={title} descr={text} isReaded={isReaded} time={date}/>
-    }) : null;
+    const blockItems = filtredItems.map(
+        ({ type, content, icon, bgImage, title, href }, i) => {
+            if (type === "deposit") {
+                return <Fragment key={i}>{content}</Fragment>;
+            }
 
-    const loading = status === 'loading' ? <LoadingSpinner/> : null;
+            return (
+                <BlockItem
+                    href={href}
+                    key={i}
+                    isLink
+                    icon={icon}
+                    bgImage={bgImage}
+                    title={title}
+                />
+            );
+        }
+    );
+
+    const newsItems =
+        status === "idle"
+            ? news.map(({ title, text, is_readed: isReaded, date }, i) => {
+                  return (
+                      <NewsCard
+                          key={i}
+                          title={title}
+                          descr={text}
+                          isReaded={isReaded}
+                          time={date}
+                      />
+                  );
+              })
+            : null;
 
     return (
         <>
             <MainLayout>
-                {blockItems}
+                <div className="nav_items">{blockItems}</div>
 
-                <PromotionCard title={`hell`} descr='Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor, suscipit. Maiores alias esse optio amet, ab distinctio unde molestiae odio, suscipit eligendi nam error dolorum doloribus ducimus excepturi fuga inventore.' buttonText='8 march'/>
+                <PromotionCard
+                    title={`Акция`}
+                    descr="Какая-то акция..."
+                    buttonText="До 8 марта"
+                />
                 {newsItems}
             </MainLayout>
-            {loading}
         </>
     );
 };

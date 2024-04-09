@@ -1,6 +1,14 @@
 @import '../../../sass.config/vars.scss';
 
 .btn{
+    &-selected{
+        background: $btn;
+        color: #BFBFBF;
+    }
+    &-dark {
+        background: $item;
+        color: $white;
+    }
     display: inline-block;
     width: 100%;
     max-width: 145px;
@@ -15,8 +23,11 @@
         opacity: .9;
     }
 }
-// Кнопки на Странице
-.btn-selected{
-    background: $btn;
-    color: #BFBFBF;
+
+@media screen and (max-width: 768px) {
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        max-width: 120px;
+    }
 }

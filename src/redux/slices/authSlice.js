@@ -2,11 +2,10 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 import InstallsService from "../../services/InstallsService";
 
-
-const {userAuth} = new InstallsService();
+const { userAuth } = new InstallsService();
 
 export const fetchAuth = createAsyncThunk(
-    'auth/authorization',
+    "auth/authorization",
     async (loginData) => {
         const response = await userAuth(loginData);
         return response;
@@ -14,37 +13,35 @@ export const fetchAuth = createAsyncThunk(
 );
 
 const initialState = {
-    status: 'idle',
+    status: "idle",
     isAuth: false,
 };
 
-
-
 const authSlice = createSlice({
-    name: 'auth',
+    name: "auth",
     initialState,
     reducers: {
         setIsAuth: (state, action) => {
             state.isAuth = action.payload;
-        }
+            localStorage.setItem("isAuth", action.payload);
+        },
     },
     extraReducers: (builder) => {
         builder
             .addCase(fetchAuth.fulfilled, (state) => {
                 state.isAuth = true;
-                localStorage.setItem('isAuth', true);
-                state.status = 'idle';
+                localStorage.setItem("isAuth", true);
+                state.status = "idle";
             })
             .addCase(fetchAuth.pending, (state) => {
-                state.status = 'loading';
+                state.status = "loading";
             })
             .addCase(fetchAuth.rejected, (state) => {
-                state.status = 'error';
+                state.status = "error";
             });
-    }
-})
+    },
+});
 
-
-const {reducer, actions} = authSlice;
+const { reducer, actions } = authSlice;
 export default reducer;
-export const {setIsAuth} = actions;
+export const { setIsAuth } = actions;

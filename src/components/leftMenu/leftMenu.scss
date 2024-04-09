@@ -7,3 +7,9 @@
         width: 220px;
     }
 }
+
+@media (max-width: 768px) {
+    .main__aside{
+        display: none;
+    }
+}

@@ -31,3 +31,14 @@
         box-shadow: 0 4px 32px 0 rgba(83, 83, 83, 0.3);
     }
 }
+
+
+@media (max-width: 768px) {
+    .main__aside-item {
+        padding: 10px 25px;
+        border-radius: 15px;
+        h4{
+            font-size: 18px;
+        }
+    }
+}

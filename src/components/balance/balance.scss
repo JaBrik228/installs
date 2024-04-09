@@ -12,3 +12,12 @@
         background-color: $item;
     }
 }
+
+@media screen and (max-width: 768px) {
+    .balance {
+        & > svg {
+            display: none;
+        }
+        padding: 8px 20px;
+    }
+}

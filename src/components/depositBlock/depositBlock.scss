@@ -2,6 +2,7 @@
 
 .main__nav-item-btns{
     position: relative;
+    margin-top: 50px;
     z-index: 2;
     display: flex;
     justify-content: flex-end;
@@ -18,9 +19,27 @@
         background: $gold;
         color: $btn;
     }
+    &-center {
+        justify-content: center;    
+    }
+    &-end {
+        justify-content: flex-end;
+    }
+    &-start {
+        justify-content: flex-start;
+    }
+    &-between {
+        justify-content: space-between;
+    }
+    &-around {
+        justify-content: space-around;
+    }
+    &-evenly {
+        justify-content: space-evenly;
+    }
 }
-@media(max-width: 1340px){
+@media(max-width: 768px){
     .main__nav-item-btns{
-        flex-direction: column;
+        display: none;
     }
 }

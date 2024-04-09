@@ -7,7 +7,7 @@ const NotificationsButton = () => {
     return (
         <button
             className={`notifications ${
-                isNotificationsActive ? "notifications_active" : null
+                isNotificationsActive ? "notifications_active" : ""
             }`}
         >
             <NotificationsIcon />

@@ -26,3 +26,27 @@
         }
     }
 }
+
+@media screen and (max-width: 768px) {
+    .header{
+        // &__menu{
+        //     row-gap: 20px;
+        //     padding: 20px 0;
+        // }
+        &__account-info{
+            column-gap: 20px;
+        }
+        .logo img {
+            width: 125px;
+        }
+    }
+    .mobile_menu {
+        position: relative;
+    }
+    .menu-button {
+        position: relative;
+        z-index: 102;
+        color: $gold;
+        cursor: pointer;
+    }
+}

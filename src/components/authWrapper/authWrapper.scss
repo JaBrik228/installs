@@ -9,10 +9,16 @@
     height: auto;
     background-color: $btn;
     &-title {
-        font-size: 26px;
         text-align: center;
-        color: $white;
-        opacity: .9;
         margin-bottom: 21px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .auth-paper {
+        width: 100%;
+        &-title {
+            font-size: 20px;
+        }
     }
 }

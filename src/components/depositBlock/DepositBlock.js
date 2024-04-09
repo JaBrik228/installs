@@ -1,29 +1,33 @@
-import './depositBlock.scss';
+import "./depositBlock.scss";
 
-import depositBlockConfig from '../../configs/depositBlock.config';
+import depositBlockConfig from "../../configs/depositBlock.config";
 
-import BlockItem from "../blockItem/BlockItem"
-import MainButton from "../buttons/mainButton/MainButton"
-import Balance from '../balance/Balance';
+import BlockItem from "../blockItem/BlockItem";
+import MainButton from "../buttons/mainButton/MainButton";
+import Balance from "../balance/Balance";
 
+const DepositBlock = ({ justifyContent, withoutIcon }) => {
+    const wrapperClassName = `main__nav-item-btns ${
+        justifyContent ? `main__nav-item-btns-${justifyContent}` : ""
+    }`;
 
-
-const DepositBlock = () => {
     return (
-        <BlockItem 
-            className='deposit' 
-            bgImage={depositBlockConfig.bgImage} 
-            icon={depositBlockConfig.icon} 
-            title={depositBlockConfig.title} 
+        <BlockItem
+            className="deposit"
+            bgImage={depositBlockConfig.bgImage}
+            icon={depositBlockConfig.icon}
+            title={depositBlockConfig.title}
             isActive
         >
-            <div className="main__nav-item-btns">
+            <div className={wrapperClassName}>
                 {/* <MainButton className='main__item-btn-first' isSelected>200 $</MainButton> */}
-                <Balance color='dark'/>
-                <MainButton isLink href={'#'}>Пополнить</MainButton>
+                <Balance color="dark" withoutIcon={withoutIcon} />
+                <MainButton isLink href={"#"}>
+                    Пополнить
+                </MainButton>
             </div>
         </BlockItem>
     );
-}
+};
 
 export default DepositBlock;
