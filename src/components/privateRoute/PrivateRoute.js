@@ -1,10 +1,12 @@
 import { useSelector } from "react-redux";
-import { Navigate, Outlet, Route } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 
-import LoadingSpinner from "../loadingSpinner/LoadingSpinner";
+import LoadingSpinner from "../spinners/loadingSpinner/LoadingSpinner";
 
 const PrivateRoute = () => {
     const { status, isAuth } = useSelector((state) => state.auth);
+
+    const prevLocation = useLocation();
 
     if (isAuth && status === "idle") {
         return (
@@ -17,7 +19,7 @@ const PrivateRoute = () => {
     if (status !== "loading" && !isAuth) {
         return (
             <>
-                <Navigate to="/login" />
+                <Navigate to={`/login?redirectTo=${prevLocation.pathname}`} />
             </>
         );
     }

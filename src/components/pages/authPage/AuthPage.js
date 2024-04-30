@@ -1,5 +1,9 @@
 import "./authPage.scss";
 
+import { useEffect } from "react";
+
+import { useLocation } from "react-router";
+
 import AuthWrapper from "../../authWrapper/AuthWrapper";
 import AuthLabel from "../../labels/authLabel/AuthLabel";
 
@@ -17,7 +21,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAuth } from "../../../redux/slices/authSlice";
 
 import useShowLoading from "../../../hooks/useShowLoading";
-import { useEffect } from "react";
 
 const initialValues = {
     login: "",
@@ -43,6 +46,10 @@ const AuthPage = () => {
     useEffect(() => {
         setLoading(status === "loading");
     }, [status]);
+
+    const location = useLocation();
+
+    const prevLocation = location.search;
 
     return (
         <>
@@ -119,7 +126,7 @@ const AuthPage = () => {
                 }}
             >
                 Нет учётной записи?{" "}
-                <AuthLink color="gold" href="/register">
+                <AuthLink color="gold" href={"/register" + prevLocation}>
                     Создать аккаунт
                 </AuthLink>
             </TextSubtitle>

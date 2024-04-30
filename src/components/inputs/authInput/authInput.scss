@@ -1,4 +1,4 @@
-@import '../../../sass.config/vars.scss';
+@import "../../../sass.config/vars.scss";
 
 .auth-input {
     background: $item;
@@ -8,8 +8,18 @@
     font-size: 16px;
     letter-spacing: 1;
     width: 100%;
-    height: 71px;
+    height: 100%;
+    &__wrapper {
+        position: "relative";
+        display: "flex";
+        align-items: "center";
+        height: 71px;
+        width: 100%;
+    }
+    &__dark {
+        background-color: $dark;
+    }
     &::placeholder {
-        opacity: .25;
+        opacity: 0.25;
     }
 }

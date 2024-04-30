@@ -20,7 +20,7 @@ const userSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(fetchBalance.fulfilled, (state, action) => {
-                state.balance = action.payload.balance;
+                state.balance = action.payload;
                 state.status = "idle";
             })
             .addCase(fetchBalance.pending, (state) => {

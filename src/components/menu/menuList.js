@@ -6,7 +6,7 @@ const menuList = [
     {
         type: "balance",
         content: <Balance />,
-        href: "/",
+        href: "/deposit",
     },
     {
         type: "notifications",
@@ -16,7 +16,7 @@ const menuList = [
     {
         type: "profile",
         content: <ProfileIcon />,
-        href: "/",
+        href: "/settings",
     },
 ];
 

@@ -1,9 +1,15 @@
+import "./promotionCard.scss";
+
+import formatDate from "../../utils/formatDate";
 import MainButton from "../buttons/mainButton/MainButton";
 import Paper from "../paper/Paper";
 
-import { useMediaQuery } from "react-responsive";
+import { ReactComponent as HourglassIcon } from "../../resources/icons/hourglassIcon.svg";
 
-const PromotionCard = ({ title, descr, buttonText }) => {
+import { useMediaQuery } from "react-responsive";
+import IconButton from "../buttons/iconButton/IconButton";
+
+const PromotionCard = ({ title, descr, endDate }) => {
     const isMobile = useMediaQuery({ maxWidth: 768 });
 
     return (
@@ -11,22 +17,25 @@ const PromotionCard = ({ title, descr, buttonText }) => {
             style={{
                 gridRow: "span 2",
             }}
+            className="promotion-card"
             outlined
         >
-            <div className="main__item-text">
+            <div className="promotion-card-main__item-text">
                 <h3>{title}</h3>
                 <p>{descr}</p>
             </div>
-            <MainButton
+            <IconButton
+                icon={<HourglassIcon />}
+                color="gold"
                 style={{
                     position: "absolute",
-                    bottom: isMobile ? "20px" : "37px",
+                    bottom: isMobile ? "20px" : "27px",
                     right: isMobile ? "20px" : "47px",
                 }}
                 isSelected
             >
-                {buttonText}
-            </MainButton>
+                До {formatDate(new Date(endDate))}
+            </IconButton>
         </Paper>
     );
 };

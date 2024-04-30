@@ -1,6 +1,5 @@
+import { Link } from "react-router-dom";
 import "./mainButton.scss";
-
-import { useMediaQuery } from "react-responsive";
 
 const MainButton = ({
     isSelected,
@@ -10,17 +9,19 @@ const MainButton = ({
     children,
     type,
     style,
+    withoutBg,
     disabled,
     isLink,
     onClick,
     href,
 }) => {
     const colorAsClass = color ? `btn-${color}` : "";
+    const withoutBgClass = withoutBg ? "btn-withoutBg" : "";
     const classNames = `btn ${isSelected ? "btn-selected" : ""} ${
         className ?? ""
-    } ${colorAsClass}`;
+    } ${colorAsClass} ${withoutBgClass}`;
 
-    const Component = isLink ? "a" : "button";
+    const Component = isLink ? Link : "button";
 
     return (
         <Component
@@ -29,7 +30,7 @@ const MainButton = ({
             onClick={onClick}
             name={name}
             style={style}
-            href={isLink ? href : ""}
+            to={isLink ? href : ""}
             className={classNames}
         >
             {children}

@@ -1,14 +1,15 @@
-@import '../../../sass.config/vars.scss';
-
-
+@import "../../../sass.config/vars.scss";
 
 .title {
     color: $white;
-    opacity: .9;
+    opacity: 0.9;
     font-size: 26px;
     font-weight: 400;
     &-error {
         color: $error;
+    }
+    &-gold {
+        color: $gold;
     }
 }
 

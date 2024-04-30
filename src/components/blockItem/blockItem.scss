@@ -1,13 +1,15 @@
-@import '../../sass.config/vars.scss';
+@import "../../sass.config/vars.scss";
 
-.main__nav-item{
+.main__nav-item {
     position: relative;
     grid-column: span 1;
     grid-row: span 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: stretch;
+    &-flex {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+    }
     padding: 27px 37px;
     overflow: hidden;
     background: $gold;
@@ -31,14 +33,14 @@
             color: $gold !important;
         }
     }
-    h6{
+    h6 {
         position: relative;
         z-index: 2;
         font-size: 20px;
         font-weight: 800;
         color: #070709;
     }
-    img{
+    img {
         position: absolute;
         bottom: 0;
         left: 75%;
@@ -48,19 +50,22 @@
 }
 
 @media screen and (max-width: 768px) {
-    .main__nav-item{
-        overflow: visible;
-        padding: 20px 30px;
-        background: $btn;
+    .main__nav-item {
         &-title {
             color: $gold !important;
         }
-        h6{
-            color: $gold;
-            font-size: 18px;
-        }
-        img {
-            display: none;
+        &-mobile {
+            overflow: visible;
+            padding: 20px 30px;
+            background: $btn;
+
+            h6 {
+                color: $gold;
+                font-size: 18px;
+            }
+            img {
+                display: none;
+            }
         }
     }
 }

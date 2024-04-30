@@ -23,6 +23,7 @@ const NewsCard = ({ title, descr, time, isReaded }) => {
 
     return (
         <Paper
+            displayFlex
             className="news_card"
             style={{
                 gridRow: "span 1",
@@ -35,19 +36,19 @@ const NewsCard = ({ title, descr, time, isReaded }) => {
                 }}
             >
                 <div
-                    className={`main__item-icon ${
+                    className={`news_card-main__item-icon ${
                         !isNewsReaded ? " active" : ""
                     }`}
                 >
                     <Ring />
                 </div>
-                <div className="main__item-text">
+                <div className="news_card-main__item-text">
                     <h3>{title}</h3>
                     <p>{descr}</p>
                 </div>
             </div>
 
-            <div className="main__item-info">
+            <div className="news_card-main__item-info">
                 <TimeItem time={time} />
                 {!isMobile ? (
                     <MainButton

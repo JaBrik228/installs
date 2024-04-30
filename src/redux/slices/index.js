@@ -3,5 +3,6 @@ import news from "./newsSlice";
 import user from "./userSlice";
 import mobileMenu from "./mobileMenuSlice";
 import loading from "./loadingSlice";
+import promotions from "./promotionsSlice";
 
-export { setIsAuth, auth, news, user, mobileMenu, loading };
+export { setIsAuth, auth, news, user, mobileMenu, loading, promotions };

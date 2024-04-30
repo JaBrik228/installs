@@ -11,6 +11,28 @@
     &-dark {
         background-color: $item;
     }
+    &-fullwidth {
+        width: 100%;
+        justify-content: center;
+    }
+    &-size {
+        &__big {
+            & span {
+                font-size: 30px;
+            }
+        }
+        &__medium {
+            & span {
+                font-size: 20px;
+            }
+        }
+        &__small {
+            & span {
+                font-size: 14px;
+            }
+        }
+
+    }
 }
 
 @media screen and (max-width: 768px) {

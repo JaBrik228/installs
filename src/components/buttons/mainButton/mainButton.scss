@@ -1,26 +1,30 @@
-@import '../../../sass.config/vars.scss';
+@import "../../../sass.config/vars.scss";
 
-.btn{
-    &-selected{
+.btn {
+    &-selected {
         background: $btn;
-        color: #BFBFBF;
+        color: #bfbfbf;
     }
     &-dark {
         background: $item;
         color: $white;
     }
+    &-gold {
+        color: $gold;
+    }
+    &-withoutBg {
+        background: none;
+    }
     display: inline-block;
-    width: 100%;
-    max-width: 145px;
     padding: 12px 26px;
     text-align: center;
     background: $gold;
     color: #000;
     border-radius: 24px;
-    transition: all .2s ease;
+    transition: all 0.2s ease;
     cursor: pointer;
-    &:hover{
-        opacity: .9;
+    &:hover {
+        opacity: 0.9;
     }
 }
 
@@ -28,6 +32,5 @@
     .btn {
         padding: 10px 20px;
         font-size: 14px;
-        max-width: 120px;
     }
 }

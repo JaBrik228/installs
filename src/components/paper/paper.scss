@@ -1,12 +1,14 @@
-@import '../../sass.config/vars.scss';
+@import "../../sass.config/vars.scss";
 
-.main__item{
+.main__item {
     position: relative;
     grid-column: span 3;
     grid-row: span 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    &-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
     column-gap: 100px;
     padding: 37px 47px;
     background: $item;
@@ -21,7 +23,7 @@
 }
 
 @media (max-width: 768px) {
-    .main__item{
+    .main__item {
         &.outlined {
             border: solid 0.1px $darkGold;
         }

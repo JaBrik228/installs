@@ -1,40 +1,46 @@
-@import '../../sass.config/vars.scss';
+@import "../../sass.config/vars.scss";
 
-.header{
-    &__menu{
+.header {
+    &__menu {
         display: flex;
         flex-direction: column;
         row-gap: 35px;
         padding: 45px 0;
     }
 
-    &__top{
+    &__top {
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
-    &__account-info{
+    &__account-info {
         display: flex;
         justify-content: space-between;
         align-items: center;
         column-gap: 48px;
+        & > li svg {
+            font-size: 30px;
+        }
     }
-    .logo{
-        transition: all .3s ease;
-        &:hover{
+    .logo {
+        transition: all 0.3s ease;
+        &:hover {
             transform: translateY(-6px);
         }
     }
 }
 
 @media screen and (max-width: 768px) {
-    .header{
+    .header {
         // &__menu{
         //     row-gap: 20px;
         //     padding: 20px 0;
         // }
-        &__account-info{
+        &__account-info {
             column-gap: 20px;
+            & > li svg {
+                font-size: 27px;
+            }
         }
         .logo img {
             width: 125px;

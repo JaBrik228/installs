@@ -8,8 +8,10 @@ import useShowLoading from "../../hooks/useShowLoading";
 
 // const balanceAmount = 200;
 
-const Balance = ({ color, withoutIcon }) => {
+const Balance = ({ color, withoutIcon, style, fullWidth, size }) => {
     const colorClassName = color ? `balance-${color}` : "";
+    const fullWidthClassName = fullWidth ? "balance-fullwidth" : "";
+    const sizeClassName = size ? `balance-size__${size}` : "";
 
     const { balance, status } = useSelector((state) => state.user);
 
@@ -27,7 +29,10 @@ const Balance = ({ color, withoutIcon }) => {
 
     return (
         <>
-            <div className={`balance ${colorClassName}`}>
+            <div
+                style={style}
+                className={`balance ${colorClassName} ${fullWidthClassName} ${sizeClassName}`}
+            >
                 {withoutIcon ? null : <WalletIcon />}
                 <span>{balance && status === "idle" ? balance : 0} $</span>
             </div>

@@ -14,7 +14,7 @@ import * as Yup from "yup";
 import TextSubtitle from "../../texts/textSubtitle/TextSubtitle";
 import InputSelect from "../../inputs/select/Select";
 import InstallsService from "../../../services/InstallsService";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import Checkbox from "../../inputs/checkbox/Checkbox";
 
 const initialValues = {
@@ -72,6 +72,10 @@ const { userRegister } = new InstallsService();
 
 const RegisterPage = () => {
     const navigate = useNavigate();
+
+    const location = useLocation();
+
+    const prevLocation = location.search;
 
     return (
         <>
@@ -222,7 +226,7 @@ const RegisterPage = () => {
                 }}
             >
                 Есть учётная запись?{" "}
-                <AuthLink color="gold" href="/login">
+                <AuthLink color="gold" href={"/login" + prevLocation}>
                     Войти
                 </AuthLink>
             </TextSubtitle>

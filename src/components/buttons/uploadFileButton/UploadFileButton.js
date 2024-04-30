@@ -5,13 +5,7 @@ const UploadFileButton = ({ onFileChange, name, children }) => {
     const handleFileChange = (e) => {
         const file = e.target.files[0];
 
-        const reader = new FileReader();
-
-        reader.readAsDataURL(file);
-
-        reader.onload = (e) => {
-            onFileChange(e.target.result);
-        };
+        onFileChange(file);
     };
 
     const inputRef = useRef(null);

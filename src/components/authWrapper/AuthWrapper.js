@@ -2,11 +2,15 @@ import "./authWrapper.scss";
 
 import Paper from "../paper/Paper";
 import { useSelector } from "react-redux";
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 import TextTitle from "../texts/textTitle/TextTitle";
 
 const AuthWrapper = ({ title, children }) => {
     const { isAuth } = useSelector((state) => state.auth);
+
+    const location = useLocation();
+
+    const redirectPath = location.search.slice(12, location.search.length);
 
     return (
         <>
@@ -18,7 +22,7 @@ const AuthWrapper = ({ title, children }) => {
                     {children}
                 </Paper>
             ) : (
-                <Navigate to="/home" />
+                <Navigate to={redirectPath ? redirectPath : "/home"} />
             )}
         </>
     );

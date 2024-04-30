@@ -14,9 +14,13 @@ import fastNavItems from "./fastNavItems";
 import PromotionCard from "../../promotionCard/PromotionCard";
 import NewsCard from "../../newsCard/NewsCard";
 import useShowLoading from "../../../hooks/useShowLoading";
+import { fetchPromotions } from "../../../redux/slices/promotionsSlice";
 
 const HomePage = () => {
-    const { news, status } = useSelector((state) => state.news);
+    const { news, status: newsStatus } = useSelector((state) => state.news);
+    const { promotions, status: promotionsStatus } = useSelector(
+        (state) => state.promotions
+    );
 
     const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
 
@@ -25,11 +29,12 @@ const HomePage = () => {
     const setLoading = useShowLoading();
 
     useEffect(() => {
-        setLoading(status === "loading");
-    }, [status]);
+        setLoading(newsStatus === "loading");
+    }, [newsStatus]);
 
     useEffect(() => {
         dispatch(fetchNews());
+        dispatch(fetchPromotions());
     }, []);
 
     const filtredItems = fastNavItems.filter(({ type }) => {
@@ -59,14 +64,28 @@ const HomePage = () => {
         }
     );
 
+    const promotionItems =
+        promotionsStatus === "idle"
+            ? promotions.map(({ id, title, body, end_date }) => {
+                  return (
+                      <PromotionCard
+                          key={id}
+                          title={title}
+                          descr={body}
+                          endDate={end_date}
+                      />
+                  );
+              })
+            : null;
+
     const newsItems =
-        status === "idle"
-            ? news.map(({ title, text, is_readed: isReaded, date }, i) => {
+        newsStatus === "idle"
+            ? news.map(({ id, title, content, is_readed: isReaded, date }) => {
                   return (
                       <NewsCard
-                          key={i}
+                          key={id}
                           title={title}
-                          descr={text}
+                          descr={content}
                           isReaded={isReaded}
                           time={date}
                       />
@@ -79,11 +98,7 @@ const HomePage = () => {
             <MainLayout>
                 <div className="nav_items">{blockItems}</div>
 
-                <PromotionCard
-                    title={`Акция`}
-                    descr="Какая-то акция..."
-                    buttonText="До 8 марта"
-                />
+                {promotionItems}
                 {newsItems}
             </MainLayout>
         </>

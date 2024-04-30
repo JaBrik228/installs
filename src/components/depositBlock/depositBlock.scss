@@ -38,6 +38,14 @@
         justify-content: space-evenly;
     }
 }
+
+.deposit {
+    &-button__wrapper {
+        display: flex;
+        column-gap: 10px;
+    }
+}
+
 @media(max-width: 768px){
     .main__nav-item-btns{
         display: none;

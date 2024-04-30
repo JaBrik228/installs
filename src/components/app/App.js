@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import Menu from "../menu/Menu";
 
 import {
@@ -11,24 +13,36 @@ import HomePage from "../pages/homePage/HomePage";
 import PrivateRoute from "../privateRoute/PrivateRoute";
 import AuthPage from "../pages/authPage/AuthPage";
 import RegisterPage from "../pages/registerPage/RegisterPage";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { setIsAuth } from "../../redux/slices/authSlice";
-import { checkSession } from "../../utils/checkSession";
+import { useSelector, useDispatch } from "react-redux";
 import OrderPage from "../pages/orderPage/OrderPage";
-import LoadingSpinner from "../loadingSpinner/LoadingSpinner";
+import LoadingSpinner from "../spinners/loadingSpinner/LoadingSpinner";
+import { setIsAuth } from "../../redux/slices";
+import DepositPage from "../pages/depositPage/DepositPage";
+import OrdersPage from "../pages/ordersPage/OrdersPage";
+import SettingsPage from "../pages/settingsPage/SettingsPage";
+
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
+    const { isLoading } = useSelector((state) => state.loading);
+
     const dispatch = useDispatch();
 
     useEffect(() => {
-        dispatch(setIsAuth(checkSession()));
+        // check auth
+        if (localStorage.getItem("token")) {
+            dispatch(setIsAuth(true));
+        }
     }, []);
-
-    const { isLoading } = useSelector((state) => state.loading);
 
     return (
         <Router>
+            <Toaster
+                toastOptions={{
+                    className: "toast",
+                }}
+                position="top-right"
+            />
             <Menu />
             {isLoading ? <LoadingSpinner /> : null}
             <Routes>
@@ -39,6 +53,9 @@ const App = () => {
                     <Route path="/" element={<Navigate to="/home" />} />
                     <Route path="/home" element={<HomePage />} />
                     <Route path="/buy" element={<OrderPage />} />
+                    <Route path="/deposit" element={<DepositPage />} />
+                    <Route path="/orders" element={<OrdersPage />} />
+                    <Route path="/settings" element={<SettingsPage />} />
                 </Route>
             </Routes>
         </Router>

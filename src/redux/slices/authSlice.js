@@ -23,14 +23,18 @@ const authSlice = createSlice({
     reducers: {
         setIsAuth: (state, action) => {
             state.isAuth = action.payload;
-            localStorage.setItem("isAuth", action.payload);
         },
     },
     extraReducers: (builder) => {
         builder
-            .addCase(fetchAuth.fulfilled, (state) => {
+            .addCase(fetchAuth.fulfilled, (state, action) => {
+                localStorage.setItem("token", action.payload.access_token);
+                localStorage.setItem(
+                    "refreshToken",
+                    action.payload.refresh_token
+                );
+
                 state.isAuth = true;
-                localStorage.setItem("isAuth", true);
                 state.status = "idle";
             })
             .addCase(fetchAuth.pending, (state) => {

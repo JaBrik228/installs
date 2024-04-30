@@ -2,7 +2,14 @@ import "./inputSelect.scss";
 
 import Select from "react-select";
 
-const InputSelect = ({ options, onChange, value, name, placeholder }) => {
+const InputSelect = ({
+    options,
+    className,
+    onChange,
+    value,
+    name,
+    placeholder,
+}) => {
     return (
         <Select
             name={name}
@@ -10,7 +17,7 @@ const InputSelect = ({ options, onChange, value, name, placeholder }) => {
             onChange={onChange}
             isSearchable={false}
             value={value}
-            className="input-select-container"
+            className={`input-select-container ${className ?? ""}`}
             classNamePrefix="input-select"
             options={options}
         />

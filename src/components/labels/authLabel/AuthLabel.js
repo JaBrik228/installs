@@ -1,11 +1,12 @@
-import './authLabel.scss';
+import "./authLabel.scss";
 
+const AuthLabel = ({ icon, iconColor, children }) => {
+    const iconColorClass = iconColor ? `auth-label-icon__${iconColor}` : "";
 
-const AuthLabel = ({icon, children}) => {
     return (
         <div className="auth-label">
             {icon ? (
-                <div className="auth-label-icon">
+                <div className={`auth-label-icon ${iconColorClass}`}>
                     {icon}
                 </div>
             ) : null}

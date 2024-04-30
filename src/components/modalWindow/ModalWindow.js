@@ -6,8 +6,10 @@ const ModalWindow = ({
     title,
     size,
     position,
+    withoutPadding,
     withBg,
     isOpen,
+    bgColor,
     handleModalClose,
     style,
     children,
@@ -15,6 +17,7 @@ const ModalWindow = ({
     const isBg = withBg;
 
     const modalSize = size ? `modal-${size}` : "";
+    const bgColorClass = bgColor ? `modal-${bgColor}` : "";
     const modalPosition = position
         ? position
               .split(" ")
@@ -23,6 +26,7 @@ const ModalWindow = ({
               })
               .join(" ")
         : "";
+    const withoutPaddingClass = withoutPadding ? "modal-without-padding" : "";
 
     return (
         <>
@@ -36,7 +40,7 @@ const ModalWindow = ({
                     ) : null}
                     <div
                         style={style}
-                        className={`modal ${modalSize} ${modalPosition}`}
+                        className={`modal ${bgColorClass} ${modalSize} ${modalPosition} ${withoutPaddingClass}`}
                     >
                         <div className="modal-content">
                             <TextTitle className="modal-title" component="h2">
