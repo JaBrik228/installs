@@ -1,3 +1,5 @@
+import "./depositPage.scss";
+
 import { useEffect, useState } from "react";
 
 import DepositBlock from "../../depositBlock/DepositBlock";
@@ -6,6 +8,7 @@ import Table from "../../table/Table";
 import TableRow from "../../table/TableRow";
 import TableData from "../../table/TableData";
 import MobileDepositBlock from "../../mobileDepositBlock/MobileDepositBlock";
+import MainButton from "../../buttons/mainButton/MainButton";
 
 import { useMediaQuery } from "react-responsive";
 
@@ -50,6 +53,8 @@ const rowsData = [
 const DepositPage = () => {
     const [data, setData] = useState([]);
     const [status, setStatus] = useState("idle");
+    const [page, setPage] = useState(1);
+    const [pagesCount, setPagesCount] = useState();
 
     const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
 
@@ -57,15 +62,22 @@ const DepositPage = () => {
 
     useEffect(() => {
         setStatus("loading");
-        getTransactionsHistory()
+        getTransactionsHistory(page)
             .then((data) => {
-                setData(data);
+                const newTransactions = data.transactions_history;
+                const pagesCount = data.page_count;
+
+                setPagesCount(pagesCount);
+                setData((oldTransactions) => [
+                    ...oldTransactions,
+                    ...newTransactions,
+                ]);
                 setStatus("idle");
             })
             .catch(() => {
                 setStatus("error");
             });
-    }, []);
+    }, [page]);
 
     useEffect(() => {
         showLoading(status === "loading");
@@ -112,6 +124,10 @@ const DepositPage = () => {
             </TableRow>
         ) : null;
 
+    const loadMore = () => {
+        setPage((page) => page + 1);
+    };
+
     return (
         <MainLayout>
             {isMobile ? (
@@ -127,6 +143,14 @@ const DepositPage = () => {
                 {items}
                 {noneHistory}
             </Table>
+            {page !== pagesCount ? (
+                <MainButton
+                    onClick={loadMore}
+                    className="transactions-more__btn"
+                >
+                    Показать ещё
+                </MainButton>
+            ) : null}
         </MainLayout>
     );
 };

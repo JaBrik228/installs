@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
-import './authLink.scss';
+import { Link } from "react-router-dom";
+import "./authLink.scss";
 
-const AuthLink = ({href, color, children}) => {
-    const colorAsClass = color ? `auth-link-${color}` : '';
+const AuthLink = ({ href, color, children }) => {
+    const colorAsClass = color ? `auth-link-${color}` : "";
 
     return (
         <Link className={`auth-link ${colorAsClass}`} to={href}>

@@ -2,20 +2,25 @@ import "./registerPage.scss";
 
 import AuthWrapper from "../../authWrapper/AuthWrapper";
 import AuthLabel from "../../labels/authLabel/AuthLabel";
+import AuthInput from "../../inputs/authInput/AuthInput";
+import MainButton from "../../buttons/mainButton/MainButton";
+import AuthLink from "../../links/authLink/AuthLink";
+import LinkButton from "../../buttons/linkButton/LinkButton";
+import TextSubtitle from "../../texts/textSubtitle/TextSubtitle";
+import InputSelect from "../../inputs/select/Select";
+import Checkbox from "../../inputs/checkbox/Checkbox";
+
+import { useLocation, useNavigate } from "react-router";
 
 import { ReactComponent as ProfileIcon } from "../../../resources/icons/profileIcon.svg";
 import { ReactComponent as KeyIcon } from "../../../resources/icons/keyIcon.svg";
-import AuthInput from "../../inputs/authInput/AuthInput";
-import { Formik } from "formik";
-import MainButton from "../../buttons/mainButton/MainButton";
-import AuthLink from "../../links/authLink/AuthLink";
 
+import { Formik } from "formik";
 import * as Yup from "yup";
-import TextSubtitle from "../../texts/textSubtitle/TextSubtitle";
-import InputSelect from "../../inputs/select/Select";
+
+import useShowRulesModal from "../../../hooks/useShowRulesModal";
+
 import InstallsService from "../../../services/InstallsService";
-import { useLocation, useNavigate } from "react-router";
-import Checkbox from "../../inputs/checkbox/Checkbox";
 
 const initialValues = {
     login: "",
@@ -76,6 +81,12 @@ const RegisterPage = () => {
     const location = useLocation();
 
     const prevLocation = location.search;
+
+    const showRulesModal = useShowRulesModal();
+
+    const handleRulesModalOpen = () => {
+        showRulesModal();
+    };
 
     return (
         <>
@@ -200,9 +211,12 @@ const RegisterPage = () => {
                                 {/*  */}
                                 <Checkbox>
                                     Я прочитал и принимаю <br />
-                                    <AuthLink color="gold" href="#">
+                                    <LinkButton
+                                        onClick={handleRulesModalOpen}
+                                        color="gold"
+                                    >
                                         правила сервиса
-                                    </AuthLink>
+                                    </LinkButton>
                                 </Checkbox>
                                 <MainButton
                                     disabled={isSubmitting}

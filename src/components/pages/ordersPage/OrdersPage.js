@@ -56,6 +56,8 @@ const { getOrderHistory } = new InstallsService();
 const OrdersPage = () => {
     const [data, setData] = useState([]);
     const [status, setStatus] = useState("idle");
+    const [page, setPage] = useState(1);
+    const [pagesCount, setPagesCount] = useState();
 
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
@@ -63,15 +65,19 @@ const OrdersPage = () => {
 
     useEffect(() => {
         setStatus("loading");
-        getOrderHistory()
-            .then((rowsData) => {
-                setData(rowsData);
+        getOrderHistory(page)
+            .then((data) => {
+                const newOrders = data.orders_history;
+                const pagesCount = data.page_count;
+
+                setPagesCount(pagesCount);
+                setData((oldOrders) => [...oldOrders, ...newOrders]);
                 setStatus("idle");
             })
             .catch(() => {
                 setStatus("error");
             });
-    }, []);
+    }, [page]);
 
     useEffect(() => {
         showLoading(status === "loading");
@@ -142,10 +148,18 @@ const OrdersPage = () => {
             </TableRow>
         );
 
+    const loadMore = () => {
+        setPage((page) => page + 1);
+    };
+
     return (
         <MainLayout>
             <Table columns={columns}>{items}</Table>
-            <MainButton className="orders-more__btn">Показать ещё</MainButton>
+            {page !== pagesCount ? (
+                <MainButton onClick={loadMore} className="orders-more__btn">
+                    Показать ещё
+                </MainButton>
+            ) : null}
             <OrdersEditModal
                 isOpen={isEditModalOpen}
                 handleModalClose={toggleModalOpen}

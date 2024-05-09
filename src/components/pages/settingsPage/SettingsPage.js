@@ -19,19 +19,20 @@ import rulesBgImage from "../../../resources/images/settings/attentionImage.png"
 import { ReactComponent as LogoutIcon } from "../../../resources/icons/settingsPage/logoutIcon.svg";
 
 import reloadAndClearLocalStorage from "../../../utils/reloadAndClearLocalStorage";
-import ModalWindow from "../../modalWindow/ModalWindow";
-import RulesModal from "../../rulesModal/RulesModal";
+
+import useShowRulesModal from "../../../hooks/useShowRulesModal";
 
 const SettingsPage = () => {
     const [isPasswordResetOpen, setIsPasswordResetOpen] = useState(false);
-    const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
 
     const togglePasswordResetModal = () => {
         setIsPasswordResetOpen((isOpen) => !isOpen);
     };
 
-    const toggleRulesModalOpen = () => {
-        setIsRulesModalOpen((isOpen) => !isOpen);
+    const showRulesModal = useShowRulesModal();
+
+    const handleRulesModalOpen = () => {
+        showRulesModal();
     };
 
     return (
@@ -87,7 +88,7 @@ const SettingsPage = () => {
                             bgImage={rulesBgImage}
                         >
                             <MainButton
-                                onClick={toggleRulesModalOpen}
+                                onClick={handleRulesModalOpen}
                                 className="settings-actions__button"
                             >
                                 Прочитать
@@ -112,11 +113,6 @@ const SettingsPage = () => {
             <ChangePasswordForm
                 handleClose={togglePasswordResetModal}
                 isOpen={isPasswordResetOpen}
-            />
-
-            <RulesModal
-                isOpen={isRulesModalOpen}
-                handleModalClose={toggleRulesModalOpen}
             />
         </>
     );

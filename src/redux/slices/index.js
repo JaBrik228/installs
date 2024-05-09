@@ -4,5 +4,6 @@ import user from "./userSlice";
 import mobileMenu from "./mobileMenuSlice";
 import loading from "./loadingSlice";
 import promotions from "./promotionsSlice";
+import modals from "./modalsSlice";
 
-export { setIsAuth, auth, news, user, mobileMenu, loading, promotions };
+export { setIsAuth, auth, news, user, mobileMenu, loading, promotions, modals };

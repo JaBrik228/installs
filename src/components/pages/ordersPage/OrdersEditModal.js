@@ -17,6 +17,9 @@ import * as Yup from "yup";
 import { Formik } from "formik";
 import formikOnFileChange from "../../../utils/formikOnFileChange";
 
+import { FileUploader } from "react-drag-drop-files";
+import FileUploaderDragDrop from "../../inputs/fileUploaderDragDrop/FileUploaderDragDrop";
+
 const initialValues = {
     fileUrl: "",
     file: "",
@@ -46,6 +49,8 @@ const validationSchema = Yup.object({
         }
     ),
 });
+
+const fileTypes = ["EXE"];
 
 const OrdersEditModal = ({ isOpen, handleModalClose }) => {
     return (
@@ -77,35 +82,14 @@ const OrdersEditModal = ({ isOpen, handleModalClose }) => {
                     <>
                         <AuthLabel>Сменить файл</AuthLabel>
 
-                        <div
-                            style={{
-                                display: "flex",
-                                gap: "10px",
-                            }}
-                        >
-                            <AuthInput
-                                color="dark"
-                                style={{ width: "100%", height: "40px" }}
-                                name="fileUrl"
-                                onChange={handleChange}
-                                onBlur={handleBlur}
-                                value={values.fileUrl}
-                                placeholder="URL Файла"
-                            />
+                        <FileUploaderDragDrop
+                            handleChange={(file) =>
+                                formikOnFileChange(file, setFieldValue, "file")
+                            }
+                            name="file"
+                            fileTypes={fileTypes}
+                        />
 
-                            <UploadFileButton
-                                onFileChange={(file) => {
-                                    formikOnFileChange(
-                                        file,
-                                        setFieldValue,
-                                        "file"
-                                    );
-                                }}
-                                name="file"
-                            >
-                                <FileIcon />
-                            </UploadFileButton>
-                        </div>
                         {errors.file && touched.file ? (
                             <TextSubtitle
                                 className="order-edit__text-error"

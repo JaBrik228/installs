@@ -30,6 +30,7 @@ import defaultCurrency from "../../../configs/currency";
 
 import toast from "react-hot-toast";
 import formikOnFileChange from "../../../utils/formikOnFileChange";
+import FileUploaderDragDrop from "../../inputs/fileUploaderDragDrop/FileUploaderDragDrop";
 
 const initialValues = {
     tariff: "",
@@ -80,6 +81,7 @@ const fileCheckStatusMsg = {
     successfully: "Заказ успешно оформлен",
     rejected: "Ошибка проверки файла",
     loading: "Создание заказа",
+    error: "Произошла непредвиденная ошибка",
 };
 
 const View = ({ tariffs }) => {
@@ -117,49 +119,12 @@ const View = ({ tariffs }) => {
         })
     );
 
-    // const onFileChange = (file, setFieldValue, fieldName) => {
-    //     const formData = new FormData();
-
-    //     formData.append("file", file);
-
-    //     const uploadFilePromice = uploadFile(formData).then((data) => {
-    //         setFieldValue(fieldName, data.file_url);
-    //     });
-
-    //     toast.promise(uploadFilePromice, toastCheckFileMsg, {
-    //         style: {
-    //             minWidth: "250px",
-    //         },
-    //     });
-    // };
-
     return (
         <Formik
             initialValues={initialValues}
             validationSchema={Yup.object({
                 tariff: Yup.object().required("Выберите тариф"),
-                file: Yup.string().test(
-                    "file",
-                    "Введите URL файла или загрузите файл",
-                    function (value) {
-                        if (this.parent.fileUrl || value) {
-                            return true;
-                        }
-
-                        return false;
-                    }
-                ),
-                fileUrl: Yup.string().test(
-                    "file",
-                    "Введите URL файла или загрузите файл",
-                    function (value) {
-                        if (this.parent.file?.length || value?.length) {
-                            return true;
-                        }
-
-                        return false;
-                    }
-                ),
+                file: Yup.string().required("Пожалуйста загрузите файл"),
                 installsCount: Yup.number()
                     .required("Введите количество инсталлов")
                     .test(
@@ -245,36 +210,17 @@ const View = ({ tariffs }) => {
 
                     <Paper color="dark" className="order-input__wrapper">
                         <AuthLabel iconColor="white" icon={<LinkIcon />}>
-                            URL Файла
+                            Файл
                         </AuthLabel>
-                        <div
-                            style={{
-                                display: "flex",
-                                gap: "10px",
-                            }}
-                        >
-                            <AuthInput
-                                className="order-input"
-                                name="fileUrl"
-                                onChange={handleChange}
-                                onBlur={handleBlur}
-                                value={values.fileUrl}
-                                placeholder="URL Файла"
-                            />
 
-                            <UploadFileButton
-                                onFileChange={(file) =>
-                                    formikOnFileChange(
-                                        file,
-                                        setFieldValue,
-                                        "file"
-                                    )
-                                }
-                                name="file"
-                            >
-                                <FileIcon />
-                            </UploadFileButton>
-                        </div>
+                        <FileUploaderDragDrop
+                            name="file"
+                            onBlur={handleBlur}
+                            valid={touched.file && !errors.file}
+                            handleChange={(file) =>
+                                formikOnFileChange(file, setFieldValue, "file")
+                            }
+                        />
 
                         <TextSubtitle color="error" style={errorStyle}>
                             {touched.file && errors.file}

@@ -25,7 +25,11 @@ const MobileMenu = ({}) => {
             isOpen={isMenuOpen}
             handleModalClose={() => dispatch(toggleMenu())}
             position="bottom left"
-            style={{ bottom: "-310px", borderRadius: "2px 20px 20px 20px" }}
+            style={{
+                bottom: "-310px",
+                position: "absolute",
+                borderRadius: "2px 20px 20px 20px",
+            }}
         >
             {leftMenuItems}
         </ModalWindow>

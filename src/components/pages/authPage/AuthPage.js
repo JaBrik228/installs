@@ -106,7 +106,6 @@ const AuthPage = () => {
                             </TextSubtitle>
 
                             <div className="auth-buttons-wrapper">
-                                <AuthLink href="#">Не помню пароль</AuthLink>
                                 <MainButton
                                     disabled={isSubmitting}
                                     type="submit"

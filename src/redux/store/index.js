@@ -8,10 +8,11 @@ import {
     mobileMenu,
     loading,
     promotions,
+    modals,
 } from "../slices";
 
 const store = configureStore({
-    reducer: { auth, news, user, mobileMenu, loading, promotions },
+    reducer: { auth, news, user, mobileMenu, loading, promotions, modals },
     devTools: true,
 });
 
