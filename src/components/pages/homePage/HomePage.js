@@ -22,7 +22,7 @@ const HomePage = () => {
         (state) => state.promotions
     );
 
-    const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
+    const isMobile = useMediaQuery({ query: "(max-width: 1268px)" });
 
     const dispatch = useDispatch();
 

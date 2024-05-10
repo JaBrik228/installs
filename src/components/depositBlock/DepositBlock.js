@@ -15,6 +15,7 @@ const DepositBlock = ({
     withoutIcon,
     withInput,
     isLinkVariant,
+    withoutMobileVersion,
 }) => {
     const [depositValue, setDepositValue] = useState("");
     const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
@@ -45,6 +46,7 @@ const DepositBlock = ({
                 bgImage={depositBlockConfig.bgImage}
                 icon={depositBlockConfig.icon}
                 title={depositBlockConfig.title}
+                withoutMobileVersion={withoutMobileVersion}
                 isActive
             >
                 <div className={wrapperClassName}>

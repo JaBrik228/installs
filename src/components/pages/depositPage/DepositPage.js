@@ -137,6 +137,7 @@ const DepositPage = () => {
                     justifyContent={"between"}
                     withoutIcon
                     withInput
+                    withoutMobileVersion
                 />
             )}
             <Table columns={columns}>

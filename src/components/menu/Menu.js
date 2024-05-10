@@ -16,7 +16,7 @@ import { toggleMenu } from "../../redux/slices/mobileMenuSlice";
 const Menu = () => {
     const { isAuth } = useSelector((state) => state.auth);
 
-    const isMobile = useMediaQuery({ maxWidth: 768 });
+    const isMobile = useMediaQuery({ maxWidth: 894 });
 
     const menuItems = menuList.map(({ type, content, href }, i) => {
         if (type === "notifications") {

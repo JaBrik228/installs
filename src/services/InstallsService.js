@@ -26,7 +26,7 @@ class InstallsService {
 
     getOrderHistory = async (page) => {
         const response = await this._api.get(
-            `/get/ordersHistory/page=${page}&limit=10`
+            `/get/ordersHistory?page=${page}&limit=10`
         );
         return response.data;
     };
@@ -38,7 +38,7 @@ class InstallsService {
 
     getTransactionsHistory = async (page) => {
         const response = await this._api.get(
-            `/get/transactionsHistory/page=${page}&limit=10`
+            `/get/transactionsHistory?page=${page}&limit=10`
         );
         return response.data;
     };

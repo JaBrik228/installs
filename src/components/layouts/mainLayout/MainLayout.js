@@ -8,7 +8,7 @@ import LeftMenu from "../../leftMenu/LeftMenu";
 import { useMediaQuery } from "react-responsive";
 
 const MainLayout = ({ children }) => {
-    const isMobile = useMediaQuery({ maxWidth: 768 });
+    const isMobile = useMediaQuery({ maxWidth: 894 });
 
     const navigate = useNavigate();
 

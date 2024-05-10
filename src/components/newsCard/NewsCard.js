@@ -33,31 +33,34 @@ const NewsCard = ({ title, descr, time, isReaded }) => {
                 style={{
                     display: "flex",
                     columnGap: "20px",
+                    width: "100%",
+                    position: "relative",
                 }}
             >
-                <div
-                    className={`news_card-main__item-icon ${
-                        !isNewsReaded ? " active" : ""
-                    }`}
-                >
-                    <Ring />
-                </div>
-                <div className="news_card-main__item-text">
-                    <h3>{title}</h3>
-                    <p>{descr}</p>
-                </div>
-            </div>
-
-            <div className="news_card-main__item-info">
-                <TimeItem time={time} />
-                {!isMobile ? (
-                    <MainButton
-                        onClick={toggleNewsReaded}
-                        isSelected={isNewsReaded}
+                <div className="news_card-main__item-ring-wrapper">
+                    <div
+                        className={`news_card-main__item-icon ${
+                            !isNewsReaded ? " active" : ""
+                        }`}
                     >
-                        {buttonText}
-                    </MainButton>
-                ) : null}
+                        <Ring />
+                    </div>
+                    <div className="news_card-main__item-text">
+                        <h3>{title}</h3>
+                        <p>{descr}</p>
+                    </div>
+                </div>
+                <div className="news_card-main__item-info">
+                    <TimeItem time={time} />
+                    {!isMobile ? (
+                        <MainButton
+                            onClick={toggleNewsReaded}
+                            isSelected={isNewsReaded}
+                        >
+                            {buttonText}
+                        </MainButton>
+                    ) : null}
+                </div>
             </div>
         </Paper>
     );
