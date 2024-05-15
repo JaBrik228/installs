@@ -1,3 +1,5 @@
+import "./walletAddressModal.scss";
+
 import { useEffect, useState } from "react";
 
 import AuthInput from "../inputs/authInput/AuthInput";
@@ -5,11 +7,28 @@ import AuthLabel from "../labels/authLabel/AuthLabel";
 import ModalWindow from "../modalWindow/ModalWindow";
 
 import InstallsService from "../../services/InstallsService";
-import convertDollarsToBtc from "../../utils/convertDollarsToBtc";
+import convertDollarsToBTC from "../../utils/convertDollarsToBTC";
+import TextSubtitle from "../texts/textSubtitle/TextSubtitle";
+import depositMethods from "../../configs/depositMethods.config";
+import { useDispatch, useSelector } from "react-redux";
+import BackButton from "../buttons/backButton/BackButton";
+import {
+    nextPage,
+    prevPage,
+    setCoin,
+    setDepositValue,
+    setNetwork,
+} from "../../redux/slices/depositSlice";
 
 const { getWalletAddress } = new InstallsService();
 
-const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
+// -------------------------------- pages ---------------------------------
+
+const GetWalletAddressView = () => {
+    const { coin, network, depositValue } = useSelector(
+        (state) => state.deposit
+    );
+
     const [walletAddress, setWalletAddress] = useState("");
     const [convertedValue, setConvertedValue] = useState("");
 
@@ -17,10 +36,8 @@ const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
     const [walletAddressStatus, setWalletAddressStatus] = useState("idle");
 
     useEffect(() => {
-        if (!isOpen) return;
-
         setWalletAddressStatus("loading");
-        getWalletAddress()
+        getWalletAddress(coin?.toLowerCase(), network?.toLowerCase())
             .then((data) => {
                 setWalletAddress(data.wallet);
                 setWalletAddressStatus("idle");
@@ -28,41 +45,39 @@ const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
             .catch(() => {
                 setWalletAddressStatus("error");
             });
-    }, [isOpen]);
+    }, []);
 
     const getConvertedValue = async () => {
-        try {
-            const convertedValue = await convertDollarsToBtc(depositValue);
-            setConvertStatus("idle");
-            setConvertedValue(convertedValue);
-        } catch {
-            setConvertStatus("error");
-            setConvertedValue(0);
+        console.log(depositValue);
+
+        if (coin === "BTC") {
+            try {
+                const convertedValue = await convertDollarsToBTC(
+                    depositValue,
+                    coin
+                );
+                setConvertedValue(convertedValue);
+            } catch {
+                setConvertStatus("error");
+                setConvertedValue(0);
+            }
+        } else {
+            setConvertedValue(depositValue);
         }
+
+        setConvertStatus("idle");
     };
 
     useEffect(() => {
-        if (!isOpen) return;
-
         setConvertStatus("loading");
         getConvertedValue();
-    }, [isOpen]);
+    }, []);
 
     const walletAddressLoading = walletAddressStatus === "loading";
     const convertLoading = convertStatus === "loading";
 
     return (
-        <ModalWindow
-            style={{
-                padding: "60px 0",
-            }}
-            bgColor="dark"
-            withBg
-            title="Пополнение баланса"
-            isOpen={isOpen}
-            handleModalClose={handleClose}
-            position="center"
-        >
+        <>
             <AuthLabel>Ваш персональный BTC адрес</AuthLabel>
             <AuthInput
                 isLoading={walletAddressLoading}
@@ -78,6 +93,71 @@ const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
                 value={convertedValue}
                 placeholder="Сумма"
             />
+        </>
+    );
+};
+
+const ChooseDepositMethodView = () => {
+    const dispatch = useDispatch();
+
+    const depositMethodsItems = depositMethods.map(
+        ({ method, icon, id, coin, network }) => (
+            <div
+                key={id}
+                onClick={() => {
+                    dispatch(setNetwork(network));
+                    dispatch(setCoin(coin));
+
+                    dispatch(nextPage());
+                }}
+                className="choose-wallet__item"
+            >
+                <TextSubtitle className="choose-wallet__item-title">
+                    {icon} {method}
+                </TextSubtitle>
+            </div>
+        )
+    );
+
+    return <>{depositMethodsItems}</>;
+};
+
+// -----------------------------------------------------------------
+
+const pages = [<ChooseDepositMethodView />, <GetWalletAddressView />];
+
+const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
+    const { page } = useSelector((state) => state.deposit);
+
+    const dispatch = useDispatch();
+
+    console.log(depositValue);
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        dispatch(setDepositValue(+depositValue));
+    }, [isOpen]);
+
+    return (
+        <ModalWindow
+            style={{
+                padding: "60px 0",
+            }}
+            bgColor="dark"
+            withBg
+            title="Пополнение баланса"
+            isOpen={isOpen}
+            handleModalClose={handleClose}
+            position="center"
+        >
+            {page >= 1 ? (
+                <BackButton
+                    className="deposit__back-button"
+                    onClick={() => dispatch(prevPage())}
+                />
+            ) : null}
+            {pages[page]}
         </ModalWindow>
     );
 };

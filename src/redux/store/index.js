@@ -2,17 +2,26 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import {
     auth,
-    setIsAuth,
     news,
     user,
     mobileMenu,
     loading,
     promotions,
     modals,
+    deposit,
 } from "../slices";
 
 const store = configureStore({
-    reducer: { auth, news, user, mobileMenu, loading, promotions, modals },
+    reducer: {
+        auth,
+        news,
+        user,
+        mobileMenu,
+        loading,
+        promotions,
+        modals,
+        deposit,
+    },
     devTools: true,
 });
 

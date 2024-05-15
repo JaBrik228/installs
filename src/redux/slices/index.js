@@ -5,5 +5,16 @@ import mobileMenu from "./mobileMenuSlice";
 import loading from "./loadingSlice";
 import promotions from "./promotionsSlice";
 import modals from "./modalsSlice";
+import deposit from "./depositSlice";
 
-export { setIsAuth, auth, news, user, mobileMenu, loading, promotions, modals };
+export {
+    setIsAuth,
+    auth,
+    news,
+    user,
+    mobileMenu,
+    loading,
+    promotions,
+    modals,
+    deposit,
+};

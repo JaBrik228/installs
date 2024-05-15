@@ -63,8 +63,12 @@ class InstallsService {
         return response.data;
     };
 
-    getWalletAddress = async () => {
-        const response = await this._api.get("/get/walletAddress");
+    getWalletAddress = async (coin, network) => {
+        const response = await this._api.get(
+            `/get/walletAddress?coin=${coin}${
+                network ? `&network=${network}` : ""
+            }`
+        );
         return response.data;
     };
 

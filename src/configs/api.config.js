@@ -42,7 +42,10 @@ instance.interceptors.response.use(
             } catch (error) {
                 throw error;
             }
-        } else if (errorAuthResponseCheck) {
+        } else if (
+            errorAuthResponseCheck ||
+            error.response.data.msg === "Invalid access token"
+        ) {
             reloadAndClearLocalStorage();
         }
 
