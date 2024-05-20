@@ -6,6 +6,13 @@
     top: 0;
 }
 
+.wallet-address__confirm-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+}
+
 .choose-wallet__item {
     position: relative;
     display: flex;

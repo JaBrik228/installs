@@ -72,6 +72,16 @@ class InstallsService {
         return response.data;
     };
 
+    balanceTopUp = async (amount, coin, txid, network) => {
+        const response = await this._api.post("/post/balanceTopUp", {
+            amount,
+            coin,
+            txid,
+            network,
+        });
+        return response.data;
+    };
+
     uploadFile = async (file) => {
         const response = await this._api.post("/post/uploadFile", file);
         return response.data;

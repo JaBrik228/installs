@@ -1,13 +1,13 @@
 import "./walletAddressModal.scss";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import AuthInput from "../inputs/authInput/AuthInput";
 import AuthLabel from "../labels/authLabel/AuthLabel";
 import ModalWindow from "../modalWindow/ModalWindow";
 
 import InstallsService from "../../services/InstallsService";
-import convertDollarsToBTC from "../../utils/convertDollarsToBTC";
+import convertDollarsToBTC from "../../utils/convertDollarsToBtc";
 import TextSubtitle from "../texts/textSubtitle/TextSubtitle";
 import depositMethods from "../../configs/depositMethods.config";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,8 +19,11 @@ import {
     setDepositValue,
     setNetwork,
 } from "../../redux/slices/depositSlice";
+import MainButton from "../buttons/mainButton/MainButton";
+import LinkButton from "../buttons/linkButton/LinkButton";
+import useShowLoading from "../../hooks/useShowLoading";
 
-const { getWalletAddress } = new InstallsService();
+const { getWalletAddress, balanceTopUp } = new InstallsService();
 
 // -------------------------------- pages ---------------------------------
 
@@ -31,9 +34,11 @@ const GetWalletAddressView = () => {
 
     const [walletAddress, setWalletAddress] = useState("");
     const [convertedValue, setConvertedValue] = useState("");
+    const [txId, setTxId] = useState("");
 
     const [convertStatus, setConvertStatus] = useState("idle");
     const [walletAddressStatus, setWalletAddressStatus] = useState("idle");
+    const [orderStatus, setOrderStatus] = useState("idle");
 
     useEffect(() => {
         setWalletAddressStatus("loading");
@@ -48,8 +53,6 @@ const GetWalletAddressView = () => {
     }, []);
 
     const getConvertedValue = async () => {
-        console.log(depositValue);
-
         if (coin === "BTC") {
             try {
                 const convertedValue = await convertDollarsToBTC(
@@ -73,26 +76,60 @@ const GetWalletAddressView = () => {
         getConvertedValue();
     }, []);
 
+    const showLoading = useShowLoading();
+
+    useEffect(() => {
+        showLoading(orderStatus === "loading");
+    }, [orderStatus]);
+
+    const onTransactionConfirm = useCallback(() => {
+        setOrderStatus("loading");
+        balanceTopUp(depositValue, coin, txId, network)
+            .then(() => {
+                setOrderStatus("idle");
+            })
+            .catch(() => {
+                setOrderStatus("error");
+            });
+    }, [coin, network, depositValue, txId]);
+
+    const handleChangeTxId = useCallback((e) => {
+        setTxId(e.target.value);
+    }, []);
+
     const walletAddressLoading = walletAddressStatus === "loading";
     const convertLoading = convertStatus === "loading";
 
     return (
         <>
-            <AuthLabel>Ваш персональный BTC адрес</AuthLabel>
+            <AuthLabel>{coin} адрес</AuthLabel>
             <AuthInput
                 isLoading={walletAddressLoading}
                 disabled
                 value={walletAddress}
-                placeholder="BTC адрес"
+                placeholder={`${coin} адрес`}
             />
 
-            <AuthLabel>Итого необходимо отправить (BTC)</AuthLabel>
+            <AuthLabel>Итого необходимо отправить ({coin})</AuthLabel>
             <AuthInput
                 isLoading={convertLoading}
                 disabled
                 value={convertedValue}
                 placeholder="Сумма"
             />
+
+            <AuthLabel>
+                Введите ID транзакции (
+                <LinkButton color="gold">Где его взять?</LinkButton>)
+            </AuthLabel>
+            <AuthInput
+                value={txId}
+                onChange={handleChangeTxId}
+                placeholder="Айди"
+            />
+            <div className="wallet-address__confirm-wrapper">
+                <MainButton onClick={onTransactionConfirm}>Оплатил!</MainButton>
+            </div>
         </>
     );
 };
