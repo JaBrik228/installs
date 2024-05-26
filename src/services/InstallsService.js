@@ -91,6 +91,16 @@ class InstallsService {
         const response = await this._api.post("/post/buying", data);
         return response.data;
     };
+
+    stopOrder = async (data) => {
+        const response = await this._api.put(`/put/stopOrder`, data);
+        return response.data;
+    };
+
+    cancelOrder = async (data) => {
+        const response = await this._api.put(`/put/cancelOrder`, data);
+        return response.data;
+    };
 }
 
 export default InstallsService;

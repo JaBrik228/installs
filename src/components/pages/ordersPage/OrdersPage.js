@@ -49,9 +49,11 @@ const statusList = {
     paused: "Приостановлен",
     on_check: "На проверке",
     completed: "Завершен",
+    stopped: "На паузе",
+    canceled: "Остановлен",
 };
 
-const { getOrderHistory } = new InstallsService();
+const { getOrderHistory, cancelOrder, stopOrder } = new InstallsService();
 
 const OrdersPage = () => {
     const [data, setData] = useState([]);
@@ -109,25 +111,50 @@ const OrdersPage = () => {
         showLoading(status === "loading");
     }, [status]);
 
-    const toggleAction = (itemId) => {
-        setData((data) => {
-            const items = data.map((item) => {
-                if (item.id === itemId) {
-                    return {
-                        ...item,
-                        status: status === "running" ? "paused" : "running",
-                    };
-                }
+    const toggleModalOpen = () => {
+        setIsEditModalOpen((isOpen) => !isOpen);
+    };
 
-                return item;
-            });
+    const onCancelOrder = (id) => {
+        const sendData = {
+            order_id: id,
+        };
 
-            return items;
+        setStatus("loading");
+        cancelOrder(sendData)
+            .then((data) => {
+                setData((data) =>
+                    data.map(({ order_id, ...order }) => {
+                        if (order_id === id) {
+                            return { ...order, order_id, status: "stopped" };
+                        } else {
+                            return { ...order, order_id };
+                        }
+                    })
+                );
+                setStatus("idle");
+            })
+            .catch(() => showCancelOrderAlert(id));
+    };
+
+    const onStopOrder = (id) => {
+        const sendData = {
+            order_id: id,
+        };
+
+        setStatus("loading");
+        stopOrder(sendData).then((data) => {
+            console.log(data);
+            setStatus("idle");
         });
     };
 
-    const toggleModalOpen = () => {
-        setIsEditModalOpen((isOpen) => !isOpen);
+    const toggleAction = (id, isRunning) => {
+        if (isRunning) {
+            onStopOrder(id);
+        } else {
+            console.log("start order");
+        }
     };
 
     const items =
@@ -142,17 +169,16 @@ const OrdersPage = () => {
                         <TableData>
                             <ButtonGroup>
                                 <IconButton
-                                    onClick={() => toggleAction(order_id)}
+                                    onClick={() =>
+                                        toggleAction(
+                                            order_id,
+                                            order_status === "running"
+                                        )
+                                    }
                                     color="noBg"
                                     icon={
                                         order_status === "running" ? (
-                                            <PauseIcon
-                                                onClick={() =>
-                                                    showCancelOrderAlert(
-                                                        order_id
-                                                    )
-                                                }
-                                            />
+                                            <PauseIcon />
                                         ) : (
                                             <PlayIcon />
                                         )
@@ -161,6 +187,7 @@ const OrdersPage = () => {
                                 <IconButton
                                     color="noBg"
                                     icon={<StopIcon color="red" />}
+                                    onClick={() => onStopOrder(order_id)}
                                 />
                                 <IconButton
                                     color="noBg"
