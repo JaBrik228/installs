@@ -72,7 +72,7 @@ const OrdersPage = () => {
             message: `
                 Вы действительно хотите осталовить пролив?
                 \n
-                Если да, то вы можете отправить запрос администратору, он остановит пролив,однако вам придётся снова ждать своей очереди
+                Если да, то вы можете отправить запрос администратору, он остановит пролив, средства вернутся в соответствии количеством залитых инсталлов
             `,
             buttons: [
                 {
@@ -187,7 +187,7 @@ const OrdersPage = () => {
                                 <IconButton
                                     color="noBg"
                                     icon={<StopIcon color="red" />}
-                                    onClick={() => onStopOrder(order_id)}
+                                    onClick={() => onCancelOrder(order_id)}
                                 />
                                 <IconButton
                                     color="noBg"
