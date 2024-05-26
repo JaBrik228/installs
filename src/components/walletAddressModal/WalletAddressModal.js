@@ -7,7 +7,7 @@ import AuthLabel from "../labels/authLabel/AuthLabel";
 import ModalWindow from "../modalWindow/ModalWindow";
 
 import InstallsService from "../../services/InstallsService";
-import convertDollarsToBTC from "../../utils/convertDollarsToBtc";
+import convertDollarsToBTC from "../../utils/convertDollarsToBTC";
 import TextSubtitle from "../texts/textSubtitle/TextSubtitle";
 import depositMethods from "../../configs/depositMethods.config";
 import { useDispatch, useSelector } from "react-redux";

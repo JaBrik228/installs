@@ -12,6 +12,7 @@ import MobileMenu from "../leftMenu/mobileMenu/MobileMenu";
 
 import { useDispatch } from "react-redux";
 import { toggleMenu } from "../../redux/slices/mobileMenuSlice";
+import Logo from "../logo/Logo";
 
 const Menu = () => {
     const { isAuth } = useSelector((state) => state.auth);
@@ -37,9 +38,7 @@ const Menu = () => {
                 <div className="header__menu">
                     <div className="header__top">
                         <div
-                            className={
-                                isMobile && isAuth ? "mobile_menu" : "logo"
-                            }
+                            className={isMobile && isAuth ? "mobile_menu" : ""}
                         >
                             {isMobile && isAuth ? (
                                 <>
@@ -51,8 +50,7 @@ const Menu = () => {
                                 </>
                             ) : (
                                 <Link to={"/"}>
-                                    {/* <Logo /> */}
-                                    <img src={logo} alt="logo" />
+                                    <Logo />
                                 </Link>
                             )}
                         </div>

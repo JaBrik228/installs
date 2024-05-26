@@ -56,7 +56,11 @@ const SettingsPage = () => {
                                         },
                                     ]}
                                 />
-                                <AuthInput type="text" placeholder="Контакт" />
+                                <AuthInput
+                                    type="text"
+                                    className="settings-contact__input"
+                                    placeholder="Контакт"
+                                />
                             </div>
                         </Paper>
                         <SettingsContacts className="settings-paper" />

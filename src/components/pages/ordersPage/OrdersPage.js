@@ -6,7 +6,6 @@ import MainLayout from "../../layouts/mainLayout/MainLayout";
 import Table from "../../table/Table";
 import TableRow from "../../table/TableRow";
 import TableData from "../../table/TableData";
-import Timer from "../../timer/Timer";
 import IconButton from "../../buttons/iconButton/IconButton";
 import ButtonGroup from "../../buttons/buttonGroup/ButtonGroup";
 
@@ -20,6 +19,7 @@ import OrdersEditModal from "./OrdersEditModal";
 import InstallsService from "../../../services/InstallsService";
 import useShowLoading from "../../../hooks/useShowLoading";
 import MainButton from "../../buttons/mainButton/MainButton";
+import useShowAlert from "../../../hooks/useShowAlert";
 
 const columns = [
     {
@@ -62,6 +62,32 @@ const OrdersPage = () => {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
     const showLoading = useShowLoading();
+    const showAlert = useShowAlert();
+
+    const showCancelOrderAlert = (orderId) => {
+        showAlert({
+            title: "Внимание!",
+            message: `
+                Вы действительно хотите осталовить пролив?
+                \n
+                Если да, то вы можете отправить запрос администратору, он остановит пролив,однако вам придётся снова ждать своей очереди
+            `,
+            buttons: [
+                {
+                    id: "Ok",
+                    name: "Хорошо! Остановите пролив",
+                },
+                {
+                    id: "No",
+                    name: "Нет, я передумал",
+                },
+            ],
+        }).then((id) => {
+            if (id === "Ok") {
+                console.log(orderId);
+            }
+        });
+    };
 
     useEffect(() => {
         setStatus("loading");
@@ -120,7 +146,13 @@ const OrdersPage = () => {
                                     color="noBg"
                                     icon={
                                         order_status === "running" ? (
-                                            <PauseIcon />
+                                            <PauseIcon
+                                                onClick={() =>
+                                                    showCancelOrderAlert(
+                                                        order_id
+                                                    )
+                                                }
+                                            />
                                         ) : (
                                             <PlayIcon />
                                         )
@@ -155,7 +187,7 @@ const OrdersPage = () => {
     return (
         <MainLayout>
             <Table columns={columns}>{items}</Table>
-            {page !== pagesCount ? (
+            {page < pagesCount ? (
                 <MainButton onClick={loadMore} className="orders-more__btn">
                     Показать ещё
                 </MainButton>

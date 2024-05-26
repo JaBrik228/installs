@@ -23,6 +23,7 @@ import SettingsPage from "../pages/settingsPage/SettingsPage";
 
 import { Toaster } from "react-hot-toast";
 import RulesModal from "../rulesModal/RulesModal";
+import AlertModal from "../alertModal/AlertModal";
 
 const App = () => {
     const { isLoading } = useSelector((state) => state.loading);
@@ -44,6 +45,7 @@ const App = () => {
                 }}
                 position="top-right"
             />
+            <AlertModal />
             <RulesModal />
             <Menu />
             {isLoading ? <LoadingSpinner /> : null}

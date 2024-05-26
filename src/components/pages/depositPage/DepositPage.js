@@ -144,7 +144,7 @@ const DepositPage = () => {
                 {items}
                 {noneHistory}
             </Table>
-            {page !== pagesCount ? (
+            {page < pagesCount ? (
                 <MainButton
                     onClick={loadMore}
                     className="transactions-more__btn"

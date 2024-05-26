@@ -9,6 +9,7 @@ import {
     promotions,
     modals,
     deposit,
+    alert,
 } from "../slices";
 
 const store = configureStore({
@@ -21,6 +22,7 @@ const store = configureStore({
         promotions,
         modals,
         deposit,
+        alert,
     },
     devTools: true,
 });

@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "../../redux/slices/userSlice";
 import useShowLoading from "../../hooks/useShowLoading";
+import defaultCurrency from "../../configs/currency";
 
 // const balanceAmount = 200;
 
@@ -34,7 +35,10 @@ const Balance = ({ color, withoutIcon, style, fullWidth, size }) => {
                 className={`balance ${colorClassName} ${fullWidthClassName} ${sizeClassName}`}
             >
                 {withoutIcon ? null : <WalletIcon />}
-                <span>{balance && status === "idle" ? balance : 0} $</span>
+                <span>
+                    {balance && status === "idle" ? balance : 0}{" "}
+                    {defaultCurrency}
+                </span>
             </div>
         </>
     );

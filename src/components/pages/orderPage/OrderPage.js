@@ -10,7 +10,11 @@ const OrderPage = () => {
     return (
         <MainLayout>
             {!isMobile ? (
-                <DepositBlock justifyContent="between" withoutIcon />
+                <DepositBlock
+                    justifyContent="between"
+                    withoutIcon
+                    isLinkVariant
+                />
             ) : null}
             <OrderForm />
         </MainLayout>

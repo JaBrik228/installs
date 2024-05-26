@@ -8,7 +8,7 @@ import { ReactComponent as FileIcon } from "../../../resources/icons/buyPage/fil
 
 import TextSubtitle from "../../texts/textSubtitle/TextSubtitle";
 
-const FileUploaderDragDrop = ({ handleChange, name, valid }) => {
+const FileUploaderDragDrop = ({ handleChange, onBlur, name, valid }) => {
     const onDrop = useCallback((acceptedFiles) => {
         console.log(acceptedFiles);
         handleChange(acceptedFiles[0]);
@@ -28,9 +28,12 @@ const FileUploaderDragDrop = ({ handleChange, name, valid }) => {
 
     return (
         <div {...getRootProps({ className: "drop_zone" })}>
-            <input name={name} {...getInputProps()} />
+            <input onBlur={onBlur} name={name} {...getInputProps()} />
             <TextSubtitle className={clazzNames}>
-                <FileIcon /> Пожалуйста, выберите или перетащите сюда файл
+                <FileIcon />{" "}
+                {valid
+                    ? "Файл успешно загружен"
+                    : "Пожалуйста, выберите или перетащите сюда файл"}
             </TextSubtitle>
         </div>
     );

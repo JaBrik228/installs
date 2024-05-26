@@ -6,6 +6,7 @@ import loading from "./loadingSlice";
 import promotions from "./promotionsSlice";
 import modals from "./modalsSlice";
 import deposit from "./depositSlice";
+import alert from "./alertSlice";
 
 export {
     setIsAuth,
@@ -17,4 +18,5 @@ export {
     promotions,
     modals,
     deposit,
+    alert,
 };

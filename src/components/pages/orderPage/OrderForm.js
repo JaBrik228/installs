@@ -31,6 +31,8 @@ import defaultCurrency from "../../../configs/currency";
 import toast from "react-hot-toast";
 import formikOnFileChange from "../../../utils/formikOnFileChange";
 import FileUploaderDragDrop from "../../inputs/fileUploaderDragDrop/FileUploaderDragDrop";
+import LinkButton from "../../buttons/linkButton/LinkButton";
+import useShowRulesModal from "../../../hooks/useShowRulesModal";
 
 const initialValues = {
     tariff: "",
@@ -90,6 +92,11 @@ const View = ({ tariffs }) => {
     const [fileCheckStatus, setFileCheckStatus] = useState("idle");
 
     const showLoading = useShowLoading();
+    const showRulesModal = useShowRulesModal();
+
+    const handleRulesModalOpen = () => {
+        showRulesModal();
+    };
 
     const navigate = useNavigate();
 
@@ -178,6 +185,7 @@ const View = ({ tariffs }) => {
                 setFieldValue,
                 handleChange,
                 handleBlur,
+                setFieldTouched,
                 values,
                 errors,
                 touched,
@@ -197,6 +205,7 @@ const View = ({ tariffs }) => {
                             onChange={(e) => {
                                 setMinCount(e.min_count);
                                 setFieldValue("tariff", e);
+                                console.log(errors.tariff);
                             }}
                             onBlur={handleBlur}
                             name="tariff"
@@ -215,11 +224,12 @@ const View = ({ tariffs }) => {
 
                         <FileUploaderDragDrop
                             name="file"
-                            onBlur={handleBlur}
                             valid={touched.file && !errors.file}
-                            handleChange={(file) =>
-                                formikOnFileChange(file, setFieldValue, "file")
-                            }
+                            handleChange={(file) => {
+                                formikOnFileChange(file, setFieldValue, "file");
+                                setFieldTouched("file", true);
+                                console.log(errors.file, touched.file);
+                            }}
                         />
 
                         <TextSubtitle color="error" style={errorStyle}>
@@ -256,9 +266,12 @@ const View = ({ tariffs }) => {
                             name="confirm"
                         >
                             Я прочитал и принимаю <br />
-                            <AuthLink color="gold" href="#">
+                            <LinkButton
+                                color="gold"
+                                onClick={handleRulesModalOpen}
+                            >
                                 правила сервиса
-                            </AuthLink>
+                            </LinkButton>
                         </Checkbox>
                         <MainButton disabled={isSubmitting} type="submit">
                             Купить

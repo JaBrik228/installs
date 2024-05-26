@@ -4,6 +4,7 @@ const TextSubtitle = ({
     component = "div",
     style,
     color,
+    dangerouslySetInnerHTML,
     className,
     children,
 }) => {
@@ -13,7 +14,11 @@ const TextSubtitle = ({
     const allClassNames = `${className ?? ""} ${colorAsClass}`;
 
     return (
-        <Component style={style} className={`subtitle ${allClassNames}`}>
+        <Component
+            style={style}
+            dangerouslySetInnerHTML={dangerouslySetInnerHTML}
+            className={`subtitle ${allClassNames}`}
+        >
             {children}
         </Component>
     );

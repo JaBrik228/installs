@@ -2,6 +2,6 @@ const rub = "₽";
 const usd = "$";
 const eur = "€";
 
-const defaultCurrency = rub;
+const defaultCurrency = usd;
 
 export default defaultCurrency;
