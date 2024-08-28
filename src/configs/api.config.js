@@ -20,10 +20,10 @@ instance.interceptors.response.use(
         const originalRequest = { ...error.config };
 
         const errorAuthResponseCheck =
-            error.response &&
-            error.response.status === 401 &&
-            error.config &&
-            error.response.data.msg === "Access token has expired";
+            error?.response &&
+            error?.response?.status === 401 &&
+            error?.config &&
+            error?.response?.data.msg === "Access token has expired";
 
         originalRequest._isRetry = true;
 
@@ -44,7 +44,7 @@ instance.interceptors.response.use(
             }
         } else if (
             errorAuthResponseCheck ||
-            error.response.data.msg === "Invalid access token"
+            error?.response?.data.msg === "Invalid access token"
         ) {
             reloadAndClearLocalStorage();
         }

@@ -5,35 +5,49 @@ import { Formik } from "formik";
 import AuthLabel from "../labels/authLabel/AuthLabel";
 import AuthInput from "../inputs/authInput/AuthInput";
 import MainButton from "../buttons/mainButton/MainButton";
-import AuthLink from "../links/authLink/AuthLink";
 import TextSubtitle from "../texts/textSubtitle/TextSubtitle";
-import useShowLoading from "../../hooks/useShowLoading";
 
 import * as Yup from "yup";
 
-import { useDispatch } from "react-redux";
 import ModalWindow from "../modalWindow/ModalWindow";
 
+import InstallsService from "../../services/InstallsService";
+
+import toast from "react-hot-toast";
+
 const initialValues = {
-    oldPassword: "",
+    // oldPassword: "",
     newPassword: "",
     newPasswordCheck: "",
 };
 
 const validationSchema = Yup.object().shape({
-    login: Yup.string().required("Пожалуйста, введите ваш логин"),
-    password: Yup.string().required("Пожалуйста, введите ваш пароль"),
+    // oldPassword: Yup.string().required("Пожалуйста, введите ваш старый"),
+    newPassword: Yup.string()
+        .min(8, "Пароль должен содержать минимум 8 символов")
+        .matches(/[a-z]/, "Пароль должен содержать хотя бы одну строчную букву")
+        .matches(
+            /[A-Z]/,
+            "Пароль должен содержать хотя бы одну заглавную букву"
+        )
+        .matches(/[0-9]/, "Пароль должен содержать хотя бы одну цифру")
+        .matches(
+            /[^A-Za-z0-9]/,
+            "Пароль должен содержать хотя бы один спецсимвол"
+        )
+        .required("Пожалуйста, введите пароль"),
+    newPasswordCheck: Yup.string()
+        .required("Повторите пароль")
+        .oneOf([Yup.ref("newPassword"), null], "Пароли должны совпадать"),
 });
 
 const errorStyle = {
     marginLeft: "12px",
 };
 
+const { changePassword } = new InstallsService();
+
 const ChangePasswordForm = ({ isOpen, handleClose }) => {
-    const dispatch = useDispatch();
-
-    const setLoading = useShowLoading();
-
     return (
         <ModalWindow
             style={{
@@ -50,7 +64,18 @@ const ChangePasswordForm = ({ isOpen, handleClose }) => {
                 initialValues={initialValues}
                 validationSchema={validationSchema}
                 onSubmit={(values, { setSubmitting, setFieldError }) => {
-                    console.log(values);
+                    const passData = {
+                        password: values.newPassword,
+                    };
+
+                    const promise = changePassword(passData);
+
+                    toast.promise(promise, {
+                        loading: "Изменение пароля..",
+                        error: "Произошла ошибка при изменении пароля",
+                        success: "Пароль успешно изменён",
+                    });
+
                     handleClose();
                     setSubmitting(false);
                 }}
@@ -65,17 +90,18 @@ const ChangePasswordForm = ({ isOpen, handleClose }) => {
                     touched,
                 }) => (
                     <form onSubmit={handleSubmit}>
-                        <AuthLabel>Старый пароль</AuthLabel>
+                        {/* <AuthLabel>Старый пароль</AuthLabel>
                         <AuthInput
                             onBlur={handleBlur}
                             name="oldPassword"
+                            type="password"
                             value={values.oldPassword}
                             onChange={handleChange}
                             placeholder="Старый пароль"
                         />
                         <TextSubtitle style={errorStyle} color="error">
                             {touched.oldPassword && errors.oldPassword}
-                        </TextSubtitle>
+                        </TextSubtitle> */}
 
                         <AuthLabel>Новый пароль</AuthLabel>
                         <AuthInput
@@ -92,7 +118,7 @@ const ChangePasswordForm = ({ isOpen, handleClose }) => {
 
                         <AuthLabel>Повторите новый пароль</AuthLabel>
                         <AuthInput
-                            name="newPassword"
+                            name="newPasswordCheck"
                             onChange={handleChange}
                             onBlur={handleBlur}
                             value={values.newPasswordCheck}

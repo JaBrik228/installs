@@ -21,6 +21,7 @@ import * as Yup from "yup";
 import useShowRulesModal from "../../../hooks/useShowRulesModal";
 
 import InstallsService from "../../../services/InstallsService";
+import toast from "react-hot-toast";
 
 const initialValues = {
     login: "",
@@ -32,7 +33,12 @@ const initialValues = {
 };
 
 const validationSchema = Yup.object().shape({
-    login: Yup.string().required("Пожалуйста, введите ваш логин"),
+    login: Yup.string()
+        .matches(
+            /^[a-zA-Z0-9_]+$/,
+            "Логин может содержать только буквы, цифры и символы подчеркивания"
+        )
+        .required("Пожалуйста, введите ваш логин"),
     password: Yup.string()
         .min(8, "Пароль должен содержать минимум 8 символов")
         .matches(/[a-z]/, "Пароль должен содержать хотя бы одну строчную букву")
@@ -99,10 +105,12 @@ const RegisterPage = () => {
                             login: values.login,
                             password: values.password,
                             contact: values.contactValue,
+                            contact_type: values.contactType?.value,
                         };
 
                         userRegister(registerData)
                             .then(() => {
+                                toast.success("Зарегистрирован");
                                 navigate("/login");
                             })
                             .catch((e) => {

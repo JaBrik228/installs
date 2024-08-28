@@ -15,7 +15,7 @@ const menuList = [
     },
     {
         type: "profile",
-        content: <ProfileIcon />,
+        content: <ProfileIcon color="#333" />,
         href: "/settings",
     },
 ];

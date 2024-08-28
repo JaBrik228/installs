@@ -17,42 +17,30 @@ import * as Yup from "yup";
 import { Formik } from "formik";
 import formikOnFileChange from "../../../utils/formikOnFileChange";
 
-import { FileUploader } from "react-drag-drop-files";
 import FileUploaderDragDrop from "../../inputs/fileUploaderDragDrop/FileUploaderDragDrop";
 
+import InstallsService from "../../../services/InstallsService";
+import toast from "react-hot-toast";
+
+const { changeOrderFile } = new InstallsService();
+
 const initialValues = {
-    fileUrl: "",
     file: "",
 };
 
 const validationSchema = Yup.object({
-    file: Yup.string().test(
-        "file",
-        "Введите URL файла или загрузите файл",
-        function (value) {
-            if (this.parent.fileUrl || value) {
-                return true;
-            }
-
-            return false;
+    file: Yup.string().test("file", "Загрузите файл", function (value) {
+        if (this.parent.fileUrl || value) {
+            return true;
         }
-    ),
-    fileUrl: Yup.string().test(
-        "file",
-        "Введите URL файла или загрузите файл",
-        function (value) {
-            if (this.parent.file?.length || value?.length) {
-                return true;
-            }
 
-            return false;
-        }
-    ),
+        return false;
+    }),
 });
 
 const fileTypes = ["EXE"];
 
-const OrdersEditModal = ({ isOpen, handleModalClose }) => {
+const OrdersEditModal = ({ isOpen, orderId, handleModalClose }) => {
     return (
         <ModalWindow
             position="center"
@@ -65,8 +53,22 @@ const OrdersEditModal = ({ isOpen, handleModalClose }) => {
                 initialValues={initialValues}
                 validationSchema={validationSchema}
                 onSubmit={(values, { setSubmitting }) => {
-                    console.log(values);
+                    if (orderId) {
+                        const sendData = {
+                            file: values.file,
+                            order_id: orderId,
+                        };
 
+                        const promise = changeOrderFile(sendData);
+
+                        toast.promise(promise, {
+                            loading: "Изменение файла..",
+                            error: "Произошла ошибка при изменении файла",
+                            success: "Файл успешно изменён",
+                        });
+                    }
+
+                    handleModalClose();
                     setSubmitting(false);
                 }}
             >
@@ -77,17 +79,19 @@ const OrdersEditModal = ({ isOpen, handleModalClose }) => {
                     values,
                     setFieldValue,
                     errors,
+                    setFieldTouched,
                     touched,
                 }) => (
                     <>
                         <AuthLabel>Сменить файл</AuthLabel>
 
                         <FileUploaderDragDrop
-                            handleChange={(file) =>
-                                formikOnFileChange(file, setFieldValue, "file")
-                            }
                             name="file"
-                            fileTypes={fileTypes}
+                            valid={touched.file && !errors.file}
+                            handleChange={(file) => {
+                                formikOnFileChange(file, setFieldValue, "file");
+                                setFieldTouched("file", true);
+                            }}
                         />
 
                         {errors.file && touched.file ? (

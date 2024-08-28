@@ -2,6 +2,7 @@
 
 .notifications {
     position: relative;
+    display: block;
     border: none;
     background: none;
     width: 30.75px;
@@ -13,7 +14,6 @@
     &_active {
         & > svg {
             animation: bellshake 2s infinite;
-            
         }
         &::after {
             display: block;

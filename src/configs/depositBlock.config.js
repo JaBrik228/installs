@@ -1,10 +1,10 @@
-import {ReactComponent as WalletIcon} from '../resources/icons/walletIcon.svg';
+import { ReactComponent as WalletIcon } from "../resources/icons/walletIcon.svg";
 
-import walletBgImg from '../resources/blocks/wallet.webp';
+import walletBgImg from "../resources/blocks/wallet.webp";
 
 const depositBlockConfig = {
-    title: 'Баланс',
-    icon: <WalletIcon/>,
+    title: "Баланс",
+    icon: <WalletIcon />,
     bgImage: walletBgImg,
 };
 

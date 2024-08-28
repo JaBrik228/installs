@@ -30,7 +30,10 @@ const DepositBlock = ({
 
     const onChangeDepositValue = (e) => {
         if (isLinkVariant) return;
-        setDepositValue(e.target.value);
+
+        if (!isNaN(+e.target.value)) {
+            setDepositValue(e.target.value);
+        }
     };
 
     const onDepositConfirm = () => {

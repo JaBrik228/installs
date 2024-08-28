@@ -23,6 +23,8 @@ const IconButton = ({
 
     const Component = isLink ? Link : "button";
 
+    console.log(href, isLink);
+
     return (
         <Component
             type={type}
@@ -30,7 +32,7 @@ const IconButton = ({
             onClick={onClick}
             name={name}
             style={style}
-            href={isLink ? href : ""}
+            to={isLink ? href : ""}
             className={classNames}
         >
             {leftIcon} {children} {rightIcon}

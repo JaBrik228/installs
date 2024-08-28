@@ -51,17 +51,17 @@ const { getTariffs, fetchBuying, getOrderStatus } = new InstallsService();
 
 const OrderForm = () => {
     const [tariffs, setTariffs] = useState([]);
-    const [status, setFileCheckStatus] = useState("idle");
+    const [status, setStatus] = useState("idle");
 
     useEffect(() => {
-        setFileCheckStatus("loading");
+        setStatus("loading");
         getTariffs()
             .then((data) => {
                 setTariffs(data);
-                setFileCheckStatus("idle");
+                setStatus("idle");
             })
             .catch(() => {
-                setFileCheckStatus("error");
+                setStatus("error");
             });
     }, []);
 
@@ -77,19 +77,21 @@ const OrderForm = () => {
 };
 
 const fileCheckedStatus = "successfully";
+const fileRejectedStatus = "rejected";
+const errorStatus = "error";
 
 const fileCheckStatusMsg = {
     on_check: "Проверка файла",
     successfully: "Заказ успешно оформлен",
     rejected: "Ошибка проверки файла",
     loading: "Создание заказа",
-    error: "Произошла непредвиденная ошибка",
 };
 
 const View = ({ tariffs }) => {
     const [minCount, setMinCount] = useState(0);
 
     const [fileCheckStatus, setFileCheckStatus] = useState("idle");
+    const [errorMsg, setErrorMsg] = useState("");
 
     const showLoading = useShowLoading();
     const showRulesModal = useShowRulesModal();
@@ -101,19 +103,21 @@ const View = ({ tariffs }) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (
-            fileCheckStatus !== fileCheckedStatus &&
-            fileCheckStatus !== "idle" &&
-            fileCheckStatus !== "error"
-        ) {
-            showLoading(true, fileCheckStatusMsg[fileCheckStatus]);
-        } else if (fileCheckStatus === fileCheckedStatus) {
+        console.log(fileCheckStatus === fileRejectedStatus);
+
+        if (fileCheckStatus === fileCheckedStatus) {
             showLoading(false);
             navigate("/orders");
             toast.success(fileCheckStatusMsg[fileCheckStatus]);
-        } else if (fileCheckStatus !== "idle") {
+        } else if (
+            fileCheckStatus === fileRejectedStatus ||
+            fileCheckStatus === errorStatus
+        ) {
+            console.log("disable loading");
             showLoading(false);
-            toast.error(fileCheckStatusMsg[fileCheckStatus]);
+            toast.error(errorMsg);
+        } else if (fileCheckStatus !== "idle") {
+            showLoading(true, fileCheckStatusMsg[fileCheckStatus]);
         }
     }, [fileCheckStatus]);
 
@@ -165,15 +169,26 @@ const View = ({ tariffs }) => {
                             getOrderStatus(order_id).then(
                                 ({ check_status }) => {
                                     setFileCheckStatus(check_status);
+
                                     if (check_status === fileCheckedStatus) {
+                                        clearInterval(orderStatusInterval);
+                                    } else if (
+                                        check_status === fileRejectedStatus
+                                    ) {
+                                        setErrorMsg(
+                                            "При проверке файла были обнаружены вирусы, средства были возвращены на счёт"
+                                        );
                                         clearInterval(orderStatusInterval);
                                     }
                                 }
                             );
-                        }, 1000);
+                        }, 10000);
                     })
-                    .catch(() => {
-                        setFileCheckStatus("error");
+                    .catch((e) => {
+                        setFileCheckStatus(errorStatus);
+                        setErrorMsg(
+                            e?.response?.data?.msg ?? "Неизвестная ошибка"
+                        );
                     });
 
                 setSubmitting(false);

@@ -14,6 +14,16 @@
     overflow: hidden;
     background: $gold;
     border-radius: 25px;
+    &-icon-gold {
+        & svg {
+            color: $gold
+        }
+    }
+    &-icon-dark {
+        & svg {
+            color: $item
+        }
+    }
     &-title {
         display: flex;
         justify-content: flex-start;

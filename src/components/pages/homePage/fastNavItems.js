@@ -14,14 +14,14 @@ const fastNavItems = [
     {
         type: "link",
         icon: <SettingsIcon />,
-        href: "#",
+        href: "/settings",
         bgImage: settingsBgImg,
         title: "Настройки",
     },
     {
         type: "link",
         icon: <FAQIcon />,
-        href: "#",
+        href: "/settings",
         bgImage: faqBgImg,
         title: "FAQ",
     },

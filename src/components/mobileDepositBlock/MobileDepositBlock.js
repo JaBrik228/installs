@@ -14,7 +14,9 @@ const MobileDepositBlock = () => {
     };
 
     const onChangeDepositValue = (e) => {
-        setDepositValue(e.target.value);
+        if (!isNaN(+e.target.value)) {
+            setDepositValue(e.target.value);
+        }
     };
 
     const onDepositConfirm = () => {

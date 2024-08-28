@@ -20,6 +20,7 @@ import InstallsService from "../../../services/InstallsService";
 import useShowLoading from "../../../hooks/useShowLoading";
 import MainButton from "../../buttons/mainButton/MainButton";
 import useShowAlert from "../../../hooks/useShowAlert";
+import toast from "react-hot-toast";
 
 const columns = [
     {
@@ -35,6 +36,10 @@ const columns = [
         icon: <TimeIcon />,
     },
     {
+        name: "Пролито",
+        icon: <TimeIcon />,
+    },
+    {
         name: "Статус",
         icon: null,
     },
@@ -45,15 +50,18 @@ const columns = [
 ];
 
 const statusList = {
-    rinning: "В процессе",
+    running: "В процессе",
     paused: "Приостановлен",
     on_check: "На проверке",
-    completed: "Завершен",
+    finished: "Завершен",
+    in_queue: "В очереди",
     stopped: "На паузе",
     canceled: "Остановлен",
+    rejected: "Файл не прошёл проверку, средства возвращены на счёт",
 };
 
-const { getOrderHistory, cancelOrder, stopOrder } = new InstallsService();
+const { getOrderHistory, cancelOrder, stopOrder, startOrder } =
+    new InstallsService();
 
 const OrdersPage = () => {
     const [data, setData] = useState([]);
@@ -61,37 +69,35 @@ const OrdersPage = () => {
     const [page, setPage] = useState(1);
     const [pagesCount, setPagesCount] = useState();
 
+    const [currOrderId, setCurrOrderId] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
     const showLoading = useShowLoading();
     const showAlert = useShowAlert();
 
-    const showCancelOrderAlert = (orderId) => {
+    const showCancelOrderAlert = () => {
         showAlert({
             title: "Внимание!",
             message: `
-                Вы действительно хотите осталовить пролив?
-                \n
-                Если да, то вы можете отправить запрос администратору, он остановит пролив, средства вернутся в соответствии количеством залитых инсталлов
+                Данный заказ невозможно отменить, для отмены заказа обратитесь к администратору
             `,
             buttons: [
                 {
                     id: "Ok",
-                    name: "Хорошо! Остановите пролив",
-                },
-                {
-                    id: "No",
-                    name: "Нет, я передумал",
+                    name: "Ок",
                 },
             ],
-        }).then((id) => {
-            if (id === "Ok") {
-                console.log(orderId);
-            }
         });
     };
 
+    // const getOrders = () => {
+    //     return "getting orders";
+    // };
+
     useEffect(() => {
+        // if (isReloading) {
+
+        // }
         setStatus("loading");
         getOrderHistory(page)
             .then((data) => {
@@ -111,7 +117,8 @@ const OrdersPage = () => {
         showLoading(status === "loading");
     }, [status]);
 
-    const toggleModalOpen = () => {
+    const toggleModalOpen = (orderId) => {
+        setCurrOrderId(orderId);
         setIsEditModalOpen((isOpen) => !isOpen);
     };
 
@@ -126,7 +133,11 @@ const OrdersPage = () => {
                 setData((data) =>
                     data.map(({ order_id, ...order }) => {
                         if (order_id === id) {
-                            return { ...order, order_id, status: "stopped" };
+                            return {
+                                ...order,
+                                order_id,
+                                order_status: "stopped",
+                            };
                         } else {
                             return { ...order, order_id };
                         }
@@ -134,71 +145,123 @@ const OrdersPage = () => {
                 );
                 setStatus("idle");
             })
-            .catch(() => showCancelOrderAlert(id));
+            .catch(() => {
+                setStatus("idle");
+                showCancelOrderAlert(id);
+            });
     };
 
-    const onStopOrder = (id) => {
+    const onToggleOrder = (id, isStartOrder) => {
         const sendData = {
             order_id: id,
         };
 
+        let orderPromise;
+
         setStatus("loading");
-        stopOrder(sendData).then((data) => {
-            console.log(data);
-            setStatus("idle");
+        if (isStartOrder) {
+            orderPromise = startOrder(sendData).then((data) => {
+                setData((data) => {
+                    const changedOrders = data.map((order) => {
+                        if (order.order_id === id) {
+                            return { ...order, order_status: "running" };
+                        }
+
+                        return order;
+                    });
+
+                    return changedOrders;
+                });
+            });
+        } else {
+            orderPromise = stopOrder(sendData).then((data) => {
+                setData((data) => {
+                    const changedOrders = data.map((order) => {
+                        if (order.order_id === id) {
+                            return { ...order, order_status: "stopped" };
+                        }
+
+                        return order;
+                    });
+
+                    return changedOrders;
+                });
+            });
+        }
+
+        setStatus("idle");
+
+        toast.promise(orderPromise, {
+            loading: "Загрузка",
+            success: isStartOrder
+                ? "Заказ запущен успешно"
+                : "Заказ остановлен успешно",
+            error: "Произошла непредвиденная ошибка",
         });
     };
 
     const toggleAction = (id, isRunning) => {
         if (isRunning) {
-            onStopOrder(id);
+            onToggleOrder(id, false);
         } else {
-            console.log("start order");
+            onToggleOrder(id, true);
         }
     };
 
     const items =
         status === "idle" && data.length ? (
-            data.map(({ date, count, order_status, tariff_name, order_id }) => {
-                return (
-                    <TableRow size="default" key={order_id}>
-                        <TableData>{date}</TableData>
-                        <TableData>{tariff_name}</TableData>
-                        <TableData>{count}</TableData>
-                        <TableData>{statusList[order_status]}</TableData>
-                        <TableData>
-                            <ButtonGroup>
-                                <IconButton
-                                    onClick={() =>
-                                        toggleAction(
-                                            order_id,
-                                            order_status === "running"
-                                        )
-                                    }
-                                    color="noBg"
-                                    icon={
-                                        order_status === "running" ? (
-                                            <PauseIcon />
-                                        ) : (
-                                            <PlayIcon />
-                                        )
-                                    }
-                                />
-                                <IconButton
-                                    color="noBg"
-                                    icon={<StopIcon color="red" />}
-                                    onClick={() => onCancelOrder(order_id)}
-                                />
-                                <IconButton
-                                    color="noBg"
-                                    onClick={toggleModalOpen}
-                                    icon={<EditIcon />}
-                                />
-                            </ButtonGroup>
-                        </TableData>
-                    </TableRow>
-                );
-            })
+            data.map(
+                ({
+                    date,
+                    count,
+                    order_status,
+                    tariff_name,
+                    order_id,
+                    finished_count,
+                }) => {
+                    return (
+                        <TableRow size="default" key={order_id}>
+                            <TableData>{date}</TableData>
+                            <TableData>{tariff_name}</TableData>
+                            <TableData>{count}</TableData>
+                            <TableData>{finished_count}</TableData>
+                            <TableData>{statusList[order_status]}</TableData>
+                            <TableData>
+                                <ButtonGroup>
+                                    <IconButton
+                                        onClick={() =>
+                                            toggleAction(
+                                                order_id,
+                                                order_status === "running"
+                                            )
+                                        }
+                                        color="noBg"
+                                        icon={
+                                            order_status === "running" ? (
+                                                <PauseIcon />
+                                            ) : (
+                                                <PlayIcon />
+                                            )
+                                        }
+                                    />
+                                    <IconButton
+                                        color="noBg"
+                                        icon={<StopIcon color="red" />}
+                                        onClick={() => onCancelOrder(order_id)}
+                                    />
+                                    <IconButton
+                                        color="noBg"
+                                        onClick={() =>
+                                            toggleModalOpen(order_id)
+                                        }
+                                        icon={<EditIcon />}
+                                    />
+                                </ButtonGroup>
+                            </TableData>
+                        </TableRow>
+                    );
+                }
+            )
         ) : (
             <TableRow>
                 <TableData colSpan={columns.length} variant="center">
@@ -222,6 +285,7 @@ const OrdersPage = () => {
             <OrdersEditModal
                 isOpen={isEditModalOpen}
                 handleModalClose={toggleModalOpen}
+                orderId={currOrderId}
             />
         </MainLayout>
     );

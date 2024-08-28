@@ -53,6 +53,7 @@ const HomePage = () => {
 
             return (
                 <BlockItem
+                    iconColor="dark"
                     href={href}
                     key={i}
                     isLink

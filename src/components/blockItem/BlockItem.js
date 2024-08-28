@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./blockItem.scss";
 
 const BlockItem = ({
@@ -5,6 +6,7 @@ const BlockItem = ({
     icon,
     bgImage,
     bgImageStyle,
+    iconColor,
     isActive,
     withoutMobileVersion,
     className,
@@ -16,14 +18,16 @@ const BlockItem = ({
         ? "main__nav-item-mobile"
         : "";
 
-    const Component = isLink ? "a" : "div";
+    const colorClass = iconColor ? `main__nav-item-icon-${iconColor}` : "";
+
+    const Component = isLink ? Link : "div";
 
     return (
         <Component
-            href={isLink ? href : ""}
+            to={isLink ? href : ""}
             className={`main__nav-item ${withoutMobileVersionClass} ${
                 isActive ? "selected" : ""
-            } ${className ?? ""}`}
+            } ${className ?? ""} ${colorClass}`}
         >
             <div className="main__nav-item-title">
                 {icon}

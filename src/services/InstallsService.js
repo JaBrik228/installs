@@ -101,6 +101,44 @@ class InstallsService {
         const response = await this._api.put(`/put/cancelOrder`, data);
         return response.data;
     };
+
+    getServiceContacts = async () => {
+        const response = await this._api.get("/get/serviceContacts");
+        return response.data;
+    };
+
+    getContact = async () => {
+        const response = await this._api.get("/get/contact");
+        return response.data;
+    };
+
+    updateContact = async (data) => {
+        const response = await this._api.put("/put/changeContact", data);
+        return response.data;
+    };
+
+    getRulesOfUse = async () => {
+        const response = await this._api.get("/get/ruleOfUse");
+        return response.data;
+    };
+
+    startOrder = async (data) => {
+        const response = await this._api.put("/put/restartOrder", data);
+        return response.data;
+    };
+
+    changeOrderFile = async (data) => {
+        const response = await this._api.post("/post/replacementFile", data);
+        return response.data;
+    };
+
+    changePassword = async (data) => {
+        const response = await this._api.post(
+            "/user/post/changePassword",
+            data
+        );
+        return response.data;
+    };
 }
 
 export default InstallsService;

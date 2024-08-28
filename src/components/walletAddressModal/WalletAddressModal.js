@@ -7,7 +7,7 @@ import AuthLabel from "../labels/authLabel/AuthLabel";
 import ModalWindow from "../modalWindow/ModalWindow";
 
 import InstallsService from "../../services/InstallsService";
-import convertDollarsToBTC from "../../utils/convertDollarsToBTC";
+import convertDollarsToBtc from "../../utils/convertDollarsToBtc";
 import TextSubtitle from "../texts/textSubtitle/TextSubtitle";
 import depositMethods from "../../configs/depositMethods.config";
 import { useDispatch, useSelector } from "react-redux";
@@ -55,7 +55,7 @@ const GetWalletAddressView = () => {
     const getConvertedValue = async () => {
         if (coin === "BTC") {
             try {
-                const convertedValue = await convertDollarsToBTC(
+                const convertedValue = await convertDollarsToBtc(
                     depositValue,
                     coin
                 );
@@ -118,10 +118,7 @@ const GetWalletAddressView = () => {
                 placeholder="Сумма"
             />
 
-            <AuthLabel>
-                Введите ID транзакции (
-                <LinkButton color="gold">Где его взять?</LinkButton>)
-            </AuthLabel>
+            <AuthLabel>Введите ID транзакции</AuthLabel>
             <AuthInput
                 value={txId}
                 onChange={handleChangeTxId}
@@ -167,8 +164,6 @@ const WalletAddressModal = ({ isOpen, handleClose, depositValue }) => {
     const { page } = useSelector((state) => state.deposit);
 
     const dispatch = useDispatch();
-
-    console.log(depositValue);
 
     useEffect(() => {
         if (!isOpen) return;

@@ -44,6 +44,9 @@ const AlertModal = () => {
         >
             <TextSubtitle
                 component="div"
+                style={{
+                    textAlign: "center",
+                }}
                 dangerouslySetInnerHTML={{
                     __html: replaceSpacesWithBr(alertData.message),
                 }}

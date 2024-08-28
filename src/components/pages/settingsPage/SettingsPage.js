@@ -12,6 +12,7 @@ import InputSelect from "../../inputs/select/Select";
 import AuthInput from "../../inputs/authInput/AuthInput";
 import TextTitle from "../../texts/textTitle/TextTitle";
 import ChangePasswordForm from "../../changePasswordForm/ChangePasswordForm";
+import UserContacts from "../../userContacts/UserContacts";
 
 import passwordBgImage from "../../../resources/images/settings/lockImage.png";
 import rulesBgImage from "../../../resources/images/settings/attentionImage.png";
@@ -40,7 +41,7 @@ const SettingsPage = () => {
             <MainLayout>
                 <div className="settings__wrapper">
                     <div className="settings-paper__wrapper">
-                        <Paper className="settings-paper" color="dark">
+                        {/* <Paper className="settings-paper" color="dark">
                             <TextTitle color="gold">Ваши контакты</TextTitle>
 
                             <div className="settings-contact__wrapper">
@@ -62,7 +63,10 @@ const SettingsPage = () => {
                                     placeholder="Контакт"
                                 />
                             </div>
-                        </Paper>
+                        </Paper> */}
+
+                        <UserContacts className="settings-paper" />
+
                         <SettingsContacts className="settings-paper" />
                     </div>
                     <div className="settings-actions__wrapper">
