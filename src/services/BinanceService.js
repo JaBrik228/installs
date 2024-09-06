@@ -1,17 +1,10 @@
-import axios from "axios";
+import instance from "../configs/binanceApi.config";
 
 class BinanceService {
-    _apiUrl = "https://api.binance.com/api";
-    _apiVersion = "v3";
-
-    _instance = axios.create({
-        baseURL: `${this._apiUrl}/${this._apiVersion}`,
-    });
+    _api = instance;
 
     getTicker = async (symbol) => {
-        const response = await this._instance.get(
-            `/ticker/price?symbol=${symbol}`
-        );
+        const response = await this._api.get(`/ticker/price?symbol=${symbol}`);
         return response.data;
     };
 }

@@ -3,14 +3,10 @@ import "./settingsPage.scss";
 import { useState } from "react";
 
 import MainLayout from "../../layouts/mainLayout/MainLayout";
-import Paper from "../../paper/Paper";
 import SettingsBlockItem from "../../settingsBlockItem/SettingsBlockItem";
 import IconButton from "../../buttons/iconButton/IconButton";
 import SettingsContacts from "../../settingsContacts/SettingsContacts";
 import MainButton from "../../buttons/mainButton/MainButton";
-import InputSelect from "../../inputs/select/Select";
-import AuthInput from "../../inputs/authInput/AuthInput";
-import TextTitle from "../../texts/textTitle/TextTitle";
 import ChangePasswordForm from "../../changePasswordForm/ChangePasswordForm";
 import UserContacts from "../../userContacts/UserContacts";
 
