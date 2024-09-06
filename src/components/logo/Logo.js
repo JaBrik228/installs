@@ -2,8 +2,6 @@ import "./logo.scss";
 
 import { useRef } from "react";
 
-import { ReactComponent as LogoBottom } from "../../resources/icons/logo/logoBottom.svg";
-import { ReactComponent as LogoHead } from "../../resources/icons/logo/logoHead.svg";
 import { ReactComponent as LogoText } from "../../resources/icons/logo/logoText.svg";
 import { ReactComponent as LogoIcon } from "../../resources/icons/logo/logo.svg";
 
