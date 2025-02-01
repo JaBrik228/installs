@@ -58,6 +58,7 @@ const statusList = {
     stopped: "На паузе",
     canceled: "Остановлен",
     rejected: "Файл не прошёл проверку, средства возвращены на счёт",
+    failed: "Ошибка",
 };
 
 const { getOrderHistory, cancelOrder, stopOrder, startOrder } =

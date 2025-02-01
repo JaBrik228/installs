@@ -1,7 +1,7 @@
 import axios from "axios";
 import reloadAndClearLocalStorage from "../utils/reloadAndClearLocalStorage";
 
-const _apiUrl = "https://savychk1.fvds.ru/installs";
+const _apiUrl = "https://installs.vip/api";
 
 const instance = axios.create({
     baseURL: _apiUrl,

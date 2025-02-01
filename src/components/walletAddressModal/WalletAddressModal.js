@@ -20,7 +20,6 @@ import {
     setNetwork,
 } from "../../redux/slices/depositSlice";
 import MainButton from "../buttons/mainButton/MainButton";
-import LinkButton from "../buttons/linkButton/LinkButton";
 import useShowLoading from "../../hooks/useShowLoading";
 
 const { getWalletAddress, balanceTopUp } = new InstallsService();

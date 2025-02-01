@@ -50,8 +50,6 @@ const UserContacts = ({ className }) => {
     const [userContact, setUserContact] = useState(null);
     const [status, setStatus] = useState("idle");
 
-    console.log(userContact);
-
     useEffect(() => {
         setStatus("loading");
         getContact()

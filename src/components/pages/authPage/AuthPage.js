@@ -65,6 +65,7 @@ const AuthPage = () => {
                                     "password",
                                     "Неверный логин или пароль"
                                 );
+                                setFieldError("login", " ");
                             });
 
                         setSubmitting(false);
@@ -82,6 +83,7 @@ const AuthPage = () => {
                         <form onSubmit={handleSubmit}>
                             <AuthLabel icon={<ProfileIcon />}>Логин</AuthLabel>
                             <AuthInput
+                                error={errors.login}
                                 onBlur={handleBlur}
                                 name="login"
                                 value={values.login}
@@ -94,6 +96,7 @@ const AuthPage = () => {
 
                             <AuthLabel icon={<KeyIcon />}>Пароль</AuthLabel>
                             <AuthInput
+                                error={errors.password}
                                 name="password"
                                 onChange={handleChange}
                                 onBlur={handleBlur}

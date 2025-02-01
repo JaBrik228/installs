@@ -12,16 +12,20 @@ const AuthInput = ({
     isLoading,
     id,
     value,
+    error,
     className,
     color,
 }) => {
     const colorClass = color ? `auth-input__${color}` : "";
+    const errorClass = error ? " auth-input__error" : "";
+
+    const clazzName = `${colorClass}${errorClass}`;
 
     return (
-        <div className={`auth-input-wrapper ${className ?? ""}`} style={style}>
+        <div className={`auth-input-wrapper${className ?? ""}`} style={style}>
             <input
                 disabled={disabled}
-                className={`auth-input ${colorClass}`}
+                className={`auth-input ${clazzName}`}
                 placeholder={placeholder}
                 onBlur={onBlur}
                 name={name}
